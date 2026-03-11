@@ -1,10 +1,12 @@
 generator client {
-  provider = "prisma-client-js"
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "cjs"
+  generatedFileExtension = "ts"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 enum UserRole {
@@ -13,15 +15,84 @@ enum UserRole {
   ADMIN
 }
 
+enum ReferralUsageStatus {
+  APPLIED
+}
+
+enum OtpPurpose {
+  WORKER_SIGNUP
+}
+
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
   username     String   @unique
+  referralCode String   @unique
+  referredByUserId String?
   passwordHash String
   role         UserRole @default(CUSTOMER)
+  isAccountVerified Boolean @default(false)
   firstName    String?
   lastName     String?
   phone        String?
+  referredByUser User?  @relation("UserReferrals", fields: [referredByUserId], references: [id], onDelete: SetNull)
+  referrals      User[] @relation("UserReferrals")
+  referralUsagesOwned    ReferralUsage[] @relation("ReferralOwner")
+  referralUsagesReceived ReferralUsage[] @relation("ReferralReceiver")
+  workerSignupOtps WorkerSignupOtp[]
+  passwordResetTokens PasswordResetToken[]
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  @@index([referredByUserId])
+}
+
+model PasswordResetToken {
+  id         String   @id @default(uuid())
+  userId     String
+  tokenHash  String   @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model WorkerSignupOtp {
+  id                  String   @id @default(uuid())
+  userId              String
+  purpose             OtpPurpose @default(WORKER_SIGNUP)
+  codeHash            String
+  attempts            Int      @default(0)
+  expiresAt           DateTime
+  consumedAt          DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ReferralUsage {
+  id             String              @id @default(uuid())
+  ownerUserId    String
+  referredUserId String              @unique
+  referralCodeUsed String
+  status         ReferralUsageStatus @default(APPLIED)
+  cleanCoinsAwarded Int              @default(0)
+  usedAt         DateTime            @default(now())
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  ownerUser    User @relation("ReferralOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  referredUser User @relation("ReferralReceiver", fields: [referredUserId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId])
+  @@index([referralCodeUsed])
 }

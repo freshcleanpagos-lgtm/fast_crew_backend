@@ -16,19 +16,25 @@ Example:
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/fast_crew_backend?schema=public"
 ```
 
-## 3) Generate Prisma Client
+## 3) Install Prisma 7 packages
+
+```bash
+npm install @prisma/client@7 prisma@7 @prisma/adapter-pg pg
+```
+
+## 4) Generate Prisma Client
 
 ```bash
 npm run prisma:generate
 ```
 
-## 4) Create first migration
+## 5) Create first migration
 
 ```bash
 npm run prisma:migrate:dev -- --name init
 ```
 
-## 5) Optional DB browser
+## 6) Optional DB browser
 
 ```bash
 npm run prisma:studio
