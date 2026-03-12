@@ -1,8 +1,11 @@
 import { BadRequestException, ConflictException } from '@nestjs/common';
+import { EmailSenderPort } from '../ports/email-sender.port';
 import { PasswordHasherPort } from '../ports/password-hasher.port';
-import { TokenIssuerPort } from '../ports/token-issuer.port';
+import { SecretHasherPort } from '../ports/secret-hasher.port';
 import { UserAuthReaderPort } from '../ports/user-auth-reader.port';
 import { UserAuthWriterPort } from '../ports/user-auth-writer.port';
+import { WorkerDocumentStoragePort } from '../ports/worker-document-storage.port';
+import { WorkerSignupOtpStorePort } from '../ports/worker-signup-otp-store.port';
 import { RegisterUseCase } from './register.use-case';
 
 describe('RegisterUseCase', () => {
@@ -17,6 +20,8 @@ describe('RegisterUseCase', () => {
     createUser: jest.fn(),
     updatePassword: jest.fn(),
     markAccountVerified: jest.fn(),
+    deleteById: jest.fn(),
+    updateProfile: jest.fn(),
   };
 
   const passwordHasher: jest.Mocked<PasswordHasherPort> = {
@@ -24,20 +29,27 @@ describe('RegisterUseCase', () => {
     compare: jest.fn(),
   };
 
-  const tokenIssuer: jest.Mocked<TokenIssuerPort> = {
-    issueAccessToken: jest.fn(),
-  };
-
-  const secretHasher = {
+  const secretHasher: jest.Mocked<SecretHasherPort> = {
     hash: jest.fn(),
     matches: jest.fn(),
   };
 
-  const workerSignupOtpStore = {
+  const emailSender: jest.Mocked<EmailSenderPort> = {
+    send: jest.fn(),
+  };
+
+  const workerSignupOtpStore: jest.Mocked<WorkerSignupOtpStorePort> = {
     createChallenge: jest.fn(),
-    findById: jest.fn(),
+    findLatestActiveByUserAndPurpose: jest.fn(),
+    invalidateActiveByUserAndPurpose: jest.fn(),
     incrementAttempts: jest.fn(),
     markConsumed: jest.fn(),
+  };
+
+  const documentStorage: jest.Mocked<WorkerDocumentStoragePort> = {
+    createUploadTarget: jest.fn(),
+    createDownloadTarget: jest.fn(),
+    getBucketName: jest.fn(),
   };
 
   const makeUseCase = () =>
@@ -45,20 +57,22 @@ describe('RegisterUseCase', () => {
       userAuthReader as UserAuthReaderPort,
       userAuthWriter as UserAuthWriterPort,
       passwordHasher as PasswordHasherPort,
-      secretHasher,
-      workerSignupOtpStore,
-      tokenIssuer as TokenIssuerPort,
+      emailSender as EmailSenderPort,
+      secretHasher as SecretHasherPort,
+      documentStorage as WorkerDocumentStoragePort,
+      workerSignupOtpStore as WorkerSignupOtpStorePort,
     );
 
   beforeEach(() => {
     jest.resetAllMocks();
   });
 
-  it('creates user and returns authenticated session', async () => {
+  it('creates customer user and returns OTP verification response', async () => {
     const useCase = makeUseCase();
     userAuthReader.findByIdentifier.mockResolvedValue(null);
     userAuthReader.findByReferralCode.mockResolvedValue(null);
     passwordHasher.hash.mockResolvedValue('hashed-password');
+    secretHasher.hash.mockReturnValue('otp-hash');
     userAuthWriter.createUser.mockResolvedValue({
       id: 'u1',
       email: 'new@fastcrew.com',
@@ -66,11 +80,16 @@ describe('RegisterUseCase', () => {
       referralCode: 'FCABC123',
       passwordHash: 'hashed-password',
       role: 'CUSTOMER',
-      isAccountVerified: true,
+      isAccountVerified: false,
     });
-    tokenIssuer.issueAccessToken.mockResolvedValue({
-      token: 'token-123',
-      expiresInSeconds: 86400,
+    workerSignupOtpStore.createChallenge.mockResolvedValue({
+      id: 'otp1',
+      userId: 'u1',
+      purpose: 'CUSTOMER_SIGNUP',
+      codeHash: 'otp-hash',
+      attempts: 0,
+      expiresAt: new Date(Date.now() + 600_000),
+      consumedAt: null,
     });
 
     const result = await useCase.execute({
@@ -81,10 +100,10 @@ describe('RegisterUseCase', () => {
       role: 'CUSTOMER',
     });
 
-    if (!('accessToken' in result)) {
-      throw new Error('Expected authenticated session response');
+    if (!('verificationRequired' in result)) {
+      throw new Error('Expected verification pending response');
     }
-    expect(result.accessToken).toBe('token-123');
+    expect(result.verificationRequired).toBe(true);
     expect(result.user.email).toBe('new@fastcrew.com');
     expect(result.user.referralCode).toBe('FCABC123');
     expect(passwordHasher.hash).toHaveBeenCalledWith('secret123');

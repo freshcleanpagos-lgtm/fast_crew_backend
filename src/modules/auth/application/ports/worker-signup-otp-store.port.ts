@@ -2,13 +2,21 @@ import type { WorkerSignupOtpChallenge } from '../../domain/worker-signup-otp.ty
 
 export interface CreateWorkerSignupOtpInput {
   userId: string;
+  purpose: 'CUSTOMER_SIGNUP' | 'WORKER_SIGNUP';
   codeHash: string;
   expiresAt: Date;
 }
 
 export interface WorkerSignupOtpStorePort {
   createChallenge(input: CreateWorkerSignupOtpInput): Promise<WorkerSignupOtpChallenge>;
-  findById(challengeId: string): Promise<WorkerSignupOtpChallenge | null>;
+  findLatestActiveByUserAndPurpose(
+    userId: string,
+    purpose: 'CUSTOMER_SIGNUP' | 'WORKER_SIGNUP',
+  ): Promise<WorkerSignupOtpChallenge | null>;
+  invalidateActiveByUserAndPurpose(
+    userId: string,
+    purpose: 'CUSTOMER_SIGNUP' | 'WORKER_SIGNUP',
+  ): Promise<void>;
   incrementAttempts(challengeId: string): Promise<void>;
   markConsumed(challengeId: string): Promise<void>;
 }

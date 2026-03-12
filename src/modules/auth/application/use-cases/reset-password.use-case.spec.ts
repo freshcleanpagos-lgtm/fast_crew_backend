@@ -27,6 +27,8 @@ describe('ResetPasswordUseCase', () => {
     createUser: jest.fn(),
     updatePassword: jest.fn(),
     markAccountVerified: jest.fn(),
+    deleteById: jest.fn(),
+    updateProfile: jest.fn(),
   };
 
   const makeUseCase = () =>

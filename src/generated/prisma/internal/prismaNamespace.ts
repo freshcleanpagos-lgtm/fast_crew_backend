@@ -385,6 +385,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  UserAddress: 'UserAddress',
+  WorkerProfile: 'WorkerProfile',
+  WorkerDocument: 'WorkerDocument',
+  WorkerBankAccount: 'WorkerBankAccount',
   PasswordResetToken: 'PasswordResetToken',
   WorkerSignupOtp: 'WorkerSignupOtp',
   ReferralUsage: 'ReferralUsage'
@@ -403,7 +407,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "passwordResetToken" | "workerSignupOtp" | "referralUsage"
+    modelProps: "user" | "userAddress" | "workerProfile" | "workerDocument" | "workerBankAccount" | "passwordResetToken" | "workerSignupOtp" | "referralUsage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -478,6 +482,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserAddress: {
+      payload: Prisma.$UserAddressPayload<ExtArgs>
+      fields: Prisma.UserAddressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserAddressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserAddressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload>
+        }
+        findFirst: {
+          args: Prisma.UserAddressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserAddressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload>
+        }
+        findMany: {
+          args: Prisma.UserAddressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload>[]
+        }
+        create: {
+          args: Prisma.UserAddressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload>
+        }
+        createMany: {
+          args: Prisma.UserAddressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserAddressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload>[]
+        }
+        delete: {
+          args: Prisma.UserAddressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload>
+        }
+        update: {
+          args: Prisma.UserAddressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserAddressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserAddressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserAddressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserAddressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserAddressPayload>
+        }
+        aggregate: {
+          args: Prisma.UserAddressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserAddress>
+        }
+        groupBy: {
+          args: Prisma.UserAddressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserAddressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserAddressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserAddressCountAggregateOutputType> | number
+        }
+      }
+    }
+    WorkerProfile: {
+      payload: Prisma.$WorkerProfilePayload<ExtArgs>
+      fields: Prisma.WorkerProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkerProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkerProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.WorkerProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkerProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload>
+        }
+        findMany: {
+          args: Prisma.WorkerProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload>[]
+        }
+        create: {
+          args: Prisma.WorkerProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload>
+        }
+        createMany: {
+          args: Prisma.WorkerProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkerProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.WorkerProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload>
+        }
+        update: {
+          args: Prisma.WorkerProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkerProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkerProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkerProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkerProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.WorkerProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkerProfile>
+        }
+        groupBy: {
+          args: Prisma.WorkerProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkerProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkerProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkerProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    WorkerDocument: {
+      payload: Prisma.$WorkerDocumentPayload<ExtArgs>
+      fields: Prisma.WorkerDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkerDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkerDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkerDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkerDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.WorkerDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.WorkerDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.WorkerDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkerDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkerDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload>
+        }
+        update: {
+          args: Prisma.WorkerDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkerDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkerDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkerDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkerDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkerDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkerDocument>
+        }
+        groupBy: {
+          args: Prisma.WorkerDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkerDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkerDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkerDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    WorkerBankAccount: {
+      payload: Prisma.$WorkerBankAccountPayload<ExtArgs>
+      fields: Prisma.WorkerBankAccountFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkerBankAccountFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkerBankAccountFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkerBankAccountFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkerBankAccountFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload>
+        }
+        findMany: {
+          args: Prisma.WorkerBankAccountFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload>[]
+        }
+        create: {
+          args: Prisma.WorkerBankAccountCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload>
+        }
+        createMany: {
+          args: Prisma.WorkerBankAccountCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkerBankAccountCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkerBankAccountDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload>
+        }
+        update: {
+          args: Prisma.WorkerBankAccountUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkerBankAccountDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkerBankAccountUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkerBankAccountUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkerBankAccountUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkerBankAccountPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkerBankAccountAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkerBankAccount>
+        }
+        groupBy: {
+          args: Prisma.WorkerBankAccountGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkerBankAccountGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkerBankAccountCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkerBankAccountCountAggregateOutputType> | number
         }
       }
     }
@@ -754,11 +1054,86 @@ export const UserScalarFieldEnum = {
   firstName: 'firstName',
   lastName: 'lastName',
   phone: 'phone',
+  profileImageKey: 'profileImageKey',
+  profileImageBucket: 'profileImageBucket',
+  profileImageMimeType: 'profileImageMimeType',
+  profileImageUploadedAt: 'profileImageUploadedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const UserAddressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  label: 'label',
+  zone: 'zone',
+  street: 'street',
+  address: 'address',
+  city: 'city',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserAddressScalarFieldEnum = (typeof UserAddressScalarFieldEnum)[keyof typeof UserAddressScalarFieldEnum]
+
+
+export const WorkerProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  country: 'country',
+  idNumber: 'idNumber',
+  addressText: 'addressText',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  description: 'description',
+  isCompany: 'isCompany',
+  onboardingStatus: 'onboardingStatus',
+  submittedAt: 'submittedAt',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkerProfileScalarFieldEnum = (typeof WorkerProfileScalarFieldEnum)[keyof typeof WorkerProfileScalarFieldEnum]
+
+
+export const WorkerDocumentScalarFieldEnum = {
+  id: 'id',
+  workerProfileId: 'workerProfileId',
+  type: 'type',
+  status: 'status',
+  s3Key: 's3Key',
+  s3Bucket: 's3Bucket',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedAt: 'uploadedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkerDocumentScalarFieldEnum = (typeof WorkerDocumentScalarFieldEnum)[keyof typeof WorkerDocumentScalarFieldEnum]
+
+
+export const WorkerBankAccountScalarFieldEnum = {
+  id: 'id',
+  workerProfileId: 'workerProfileId',
+  accountHolderName: 'accountHolderName',
+  accountHolderDocumentEncrypted: 'accountHolderDocumentEncrypted',
+  accountNumberEncrypted: 'accountNumberEncrypted',
+  routingNumberEncrypted: 'routingNumberEncrypted',
+  accountNumberLast4: 'accountNumberLast4',
+  routingNumberLast4: 'routingNumberLast4',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkerBankAccountScalarFieldEnum = (typeof WorkerBankAccountScalarFieldEnum)[keyof typeof WorkerBankAccountScalarFieldEnum]
 
 
 export const PasswordResetTokenScalarFieldEnum = {
@@ -884,16 +1259,72 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'OtpPurpose'
+ * Reference to a field of type 'Float'
  */
-export type EnumOtpPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OtpPurpose'>
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
 
 
 /**
- * Reference to a field of type 'OtpPurpose[]'
+ * Reference to a field of type 'Float[]'
  */
-export type ListEnumOtpPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OtpPurpose[]'>
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkerCountry'
+ */
+export type EnumWorkerCountryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkerCountry'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkerCountry[]'
+ */
+export type ListEnumWorkerCountryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkerCountry[]'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkerOnboardingStatus'
+ */
+export type EnumWorkerOnboardingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkerOnboardingStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkerOnboardingStatus[]'
+ */
+export type ListEnumWorkerOnboardingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkerOnboardingStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkerDocumentType'
+ */
+export type EnumWorkerDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkerDocumentType'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkerDocumentType[]'
+ */
+export type ListEnumWorkerDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkerDocumentType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkerDocumentStatus'
+ */
+export type EnumWorkerDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkerDocumentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'WorkerDocumentStatus[]'
+ */
+export type ListEnumWorkerDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkerDocumentStatus[]'>
     
 
 
@@ -912,6 +1343,20 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'OtpPurpose'
+ */
+export type EnumOtpPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OtpPurpose'>
+    
+
+
+/**
+ * Reference to a field of type 'OtpPurpose[]'
+ */
+export type ListEnumOtpPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OtpPurpose[]'>
+    
+
+
+/**
  * Reference to a field of type 'ReferralUsageStatus'
  */
 export type EnumReferralUsageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReferralUsageStatus'>
@@ -922,20 +1367,6 @@ export type EnumReferralUsageStatusFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'ReferralUsageStatus[]'
  */
 export type ListEnumReferralUsageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReferralUsageStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**
@@ -1034,6 +1465,10 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  userAddress?: Prisma.UserAddressOmit
+  workerProfile?: Prisma.WorkerProfileOmit
+  workerDocument?: Prisma.WorkerDocumentOmit
+  workerBankAccount?: Prisma.WorkerBankAccountOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   workerSignupOtp?: Prisma.WorkerSignupOtpOmit
   referralUsage?: Prisma.ReferralUsageOmit

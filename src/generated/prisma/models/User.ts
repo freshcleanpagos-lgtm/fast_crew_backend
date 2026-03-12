@@ -36,6 +36,10 @@ export type UserMinAggregateOutputType = {
   firstName: string | null
   lastName: string | null
   phone: string | null
+  profileImageKey: string | null
+  profileImageBucket: string | null
+  profileImageMimeType: string | null
+  profileImageUploadedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +56,10 @@ export type UserMaxAggregateOutputType = {
   firstName: string | null
   lastName: string | null
   phone: string | null
+  profileImageKey: string | null
+  profileImageBucket: string | null
+  profileImageMimeType: string | null
+  profileImageUploadedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +76,10 @@ export type UserCountAggregateOutputType = {
   firstName: number
   lastName: number
   phone: number
+  profileImageKey: number
+  profileImageBucket: number
+  profileImageMimeType: number
+  profileImageUploadedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -86,6 +98,10 @@ export type UserMinAggregateInputType = {
   firstName?: true
   lastName?: true
   phone?: true
+  profileImageKey?: true
+  profileImageBucket?: true
+  profileImageMimeType?: true
+  profileImageUploadedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -102,6 +118,10 @@ export type UserMaxAggregateInputType = {
   firstName?: true
   lastName?: true
   phone?: true
+  profileImageKey?: true
+  profileImageBucket?: true
+  profileImageMimeType?: true
+  profileImageUploadedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -118,6 +138,10 @@ export type UserCountAggregateInputType = {
   firstName?: true
   lastName?: true
   phone?: true
+  profileImageKey?: true
+  profileImageBucket?: true
+  profileImageMimeType?: true
+  profileImageUploadedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -207,6 +231,10 @@ export type UserGroupByOutputType = {
   firstName: string | null
   lastName: string | null
   phone: string | null
+  profileImageKey: string | null
+  profileImageBucket: string | null
+  profileImageMimeType: string | null
+  profileImageUploadedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -244,6 +272,10 @@ export type UserWhereInput = {
   firstName?: Prisma.StringNullableFilter<"User"> | string | null
   lastName?: Prisma.StringNullableFilter<"User"> | string | null
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageKey?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageBucket?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageMimeType?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageUploadedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   referredByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -252,6 +284,8 @@ export type UserWhereInput = {
   referralUsagesReceived?: Prisma.ReferralUsageListRelationFilter
   workerSignupOtps?: Prisma.WorkerSignupOtpListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
+  workerProfile?: Prisma.XOR<Prisma.WorkerProfileNullableScalarRelationFilter, Prisma.WorkerProfileWhereInput> | null
+  addresses?: Prisma.UserAddressListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -266,6 +300,10 @@ export type UserOrderByWithRelationInput = {
   firstName?: Prisma.SortOrderInput | Prisma.SortOrder
   lastName?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageBucket?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageMimeType?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageUploadedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   referredByUser?: Prisma.UserOrderByWithRelationInput
@@ -274,6 +312,8 @@ export type UserOrderByWithRelationInput = {
   referralUsagesReceived?: Prisma.ReferralUsageOrderByRelationAggregateInput
   workerSignupOtps?: Prisma.WorkerSignupOtpOrderByRelationAggregateInput
   passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
+  workerProfile?: Prisma.WorkerProfileOrderByWithRelationInput
+  addresses?: Prisma.UserAddressOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -291,6 +331,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   firstName?: Prisma.StringNullableFilter<"User"> | string | null
   lastName?: Prisma.StringNullableFilter<"User"> | string | null
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageKey?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageBucket?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageMimeType?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageUploadedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   referredByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -299,6 +343,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   referralUsagesReceived?: Prisma.ReferralUsageListRelationFilter
   workerSignupOtps?: Prisma.WorkerSignupOtpListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
+  workerProfile?: Prisma.XOR<Prisma.WorkerProfileNullableScalarRelationFilter, Prisma.WorkerProfileWhereInput> | null
+  addresses?: Prisma.UserAddressListRelationFilter
 }, "id" | "email" | "username" | "referralCode">
 
 export type UserOrderByWithAggregationInput = {
@@ -313,6 +359,10 @@ export type UserOrderByWithAggregationInput = {
   firstName?: Prisma.SortOrderInput | Prisma.SortOrder
   lastName?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageBucket?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageMimeType?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageUploadedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -335,6 +385,10 @@ export type UserScalarWhereWithAggregatesInput = {
   firstName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   lastName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  profileImageKey?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  profileImageBucket?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  profileImageMimeType?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  profileImageUploadedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -350,6 +404,10 @@ export type UserCreateInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
@@ -358,6 +416,8 @@ export type UserCreateInput = {
   referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -372,6 +432,10 @@ export type UserUncheckedCreateInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
@@ -379,6 +443,8 @@ export type UserUncheckedCreateInput = {
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -392,6 +458,10 @@ export type UserUpdateInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
@@ -400,6 +470,8 @@ export type UserUpdateInput = {
   referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -414,6 +486,10 @@ export type UserUncheckedUpdateInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
@@ -421,6 +497,8 @@ export type UserUncheckedUpdateInput = {
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -435,6 +513,10 @@ export type UserCreateManyInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -450,6 +532,10 @@ export type UserUpdateManyMutationInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -466,6 +552,10 @@ export type UserUncheckedUpdateManyInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -497,6 +587,10 @@ export type UserCountOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  profileImageKey?: Prisma.SortOrder
+  profileImageBucket?: Prisma.SortOrder
+  profileImageMimeType?: Prisma.SortOrder
+  profileImageUploadedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -513,6 +607,10 @@ export type UserMaxOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  profileImageKey?: Prisma.SortOrder
+  profileImageBucket?: Prisma.SortOrder
+  profileImageMimeType?: Prisma.SortOrder
+  profileImageUploadedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -529,6 +627,10 @@ export type UserMinOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  profileImageKey?: Prisma.SortOrder
+  profileImageBucket?: Prisma.SortOrder
+  profileImageMimeType?: Prisma.SortOrder
+  profileImageUploadedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -574,6 +676,10 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -614,6 +720,34 @@ export type UserUncheckedUpdateManyWithoutReferredByUserNestedInput = {
   update?: Prisma.UserUpdateWithWhereUniqueWithoutReferredByUserInput | Prisma.UserUpdateWithWhereUniqueWithoutReferredByUserInput[]
   updateMany?: Prisma.UserUpdateManyWithWhereWithoutReferredByUserInput | Prisma.UserUpdateManyWithWhereWithoutReferredByUserInput[]
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserCreateNestedOneWithoutAddressesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAddressesInput, Prisma.UserUncheckedCreateWithoutAddressesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAddressesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAddressesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAddressesInput, Prisma.UserUncheckedCreateWithoutAddressesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAddressesInput
+  upsert?: Prisma.UserUpsertWithoutAddressesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAddressesInput, Prisma.UserUpdateWithoutAddressesInput>, Prisma.UserUncheckedUpdateWithoutAddressesInput>
+}
+
+export type UserCreateNestedOneWithoutWorkerProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkerProfileInput, Prisma.UserUncheckedCreateWithoutWorkerProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkerProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWorkerProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkerProfileInput, Prisma.UserUncheckedCreateWithoutWorkerProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkerProfileInput
+  upsert?: Prisma.UserUpsertWithoutWorkerProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkerProfileInput, Prisma.UserUpdateWithoutWorkerProfileInput>, Prisma.UserUncheckedUpdateWithoutWorkerProfileInput>
 }
 
 export type UserCreateNestedOneWithoutPasswordResetTokensInput = {
@@ -683,6 +817,10 @@ export type UserCreateWithoutReferralsInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
@@ -690,6 +828,8 @@ export type UserCreateWithoutReferralsInput = {
   referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferralsInput = {
@@ -704,12 +844,18 @@ export type UserUncheckedCreateWithoutReferralsInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralUsagesOwned?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutOwnerUserInput
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferralsInput = {
@@ -728,6 +874,10 @@ export type UserCreateWithoutReferredByUserInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referrals?: Prisma.UserCreateNestedManyWithoutReferredByUserInput
@@ -735,6 +885,8 @@ export type UserCreateWithoutReferredByUserInput = {
   referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferredByUserInput = {
@@ -748,6 +900,10 @@ export type UserUncheckedCreateWithoutReferredByUserInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
@@ -755,6 +911,8 @@ export type UserUncheckedCreateWithoutReferredByUserInput = {
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferredByUserInput = {
@@ -789,6 +947,10 @@ export type UserUpdateWithoutReferralsInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
@@ -796,6 +958,8 @@ export type UserUpdateWithoutReferralsInput = {
   referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferralsInput = {
@@ -810,12 +974,18 @@ export type UserUncheckedUpdateWithoutReferralsInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralUsagesOwned?: Prisma.ReferralUsageUncheckedUpdateManyWithoutOwnerUserNestedInput
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutReferredByUserInput = {
@@ -849,8 +1019,252 @@ export type UserScalarWhereInput = {
   firstName?: Prisma.StringNullableFilter<"User"> | string | null
   lastName?: Prisma.StringNullableFilter<"User"> | string | null
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageKey?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageBucket?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageMimeType?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageUploadedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+}
+
+export type UserCreateWithoutAddressesInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.UserCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAddressesInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  referredByUserId?: string | null
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAddressesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAddressesInput, Prisma.UserUncheckedCreateWithoutAddressesInput>
+}
+
+export type UserUpsertWithoutAddressesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAddressesInput, Prisma.UserUncheckedUpdateWithoutAddressesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAddressesInput, Prisma.UserUncheckedCreateWithoutAddressesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAddressesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAddressesInput, Prisma.UserUncheckedUpdateWithoutAddressesInput>
+}
+
+export type UserUpdateWithoutAddressesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.UserUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAddressesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  referredByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWorkerProfileInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.UserCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWorkerProfileInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  referredByUserId?: string | null
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWorkerProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkerProfileInput, Prisma.UserUncheckedCreateWithoutWorkerProfileInput>
+}
+
+export type UserUpsertWithoutWorkerProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkerProfileInput, Prisma.UserUncheckedUpdateWithoutWorkerProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkerProfileInput, Prisma.UserUncheckedCreateWithoutWorkerProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkerProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkerProfileInput, Prisma.UserUncheckedUpdateWithoutWorkerProfileInput>
+}
+
+export type UserUpdateWithoutWorkerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.UserUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  referredByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -864,6 +1278,10 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
@@ -871,6 +1289,8 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   referralUsagesOwned?: Prisma.ReferralUsageCreateNestedManyWithoutOwnerUserInput
   referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -885,12 +1305,18 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
   referralUsagesOwned?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutOwnerUserInput
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -920,6 +1346,10 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
@@ -927,6 +1357,8 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   referralUsagesOwned?: Prisma.ReferralUsageUpdateManyWithoutOwnerUserNestedInput
   referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -941,12 +1373,18 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
   referralUsagesOwned?: Prisma.ReferralUsageUncheckedUpdateManyWithoutOwnerUserNestedInput
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWorkerSignupOtpsInput = {
@@ -960,6 +1398,10 @@ export type UserCreateWithoutWorkerSignupOtpsInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
@@ -967,6 +1409,8 @@ export type UserCreateWithoutWorkerSignupOtpsInput = {
   referralUsagesOwned?: Prisma.ReferralUsageCreateNestedManyWithoutOwnerUserInput
   referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWorkerSignupOtpsInput = {
@@ -981,12 +1425,18 @@ export type UserUncheckedCreateWithoutWorkerSignupOtpsInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
   referralUsagesOwned?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutOwnerUserInput
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWorkerSignupOtpsInput = {
@@ -1016,6 +1466,10 @@ export type UserUpdateWithoutWorkerSignupOtpsInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
@@ -1023,6 +1477,8 @@ export type UserUpdateWithoutWorkerSignupOtpsInput = {
   referralUsagesOwned?: Prisma.ReferralUsageUpdateManyWithoutOwnerUserNestedInput
   referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWorkerSignupOtpsInput = {
@@ -1037,12 +1493,18 @@ export type UserUncheckedUpdateWithoutWorkerSignupOtpsInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
   referralUsagesOwned?: Prisma.ReferralUsageUncheckedUpdateManyWithoutOwnerUserNestedInput
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReferralUsagesOwnedInput = {
@@ -1056,6 +1518,10 @@ export type UserCreateWithoutReferralUsagesOwnedInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
@@ -1063,6 +1529,8 @@ export type UserCreateWithoutReferralUsagesOwnedInput = {
   referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferralUsagesOwnedInput = {
@@ -1077,12 +1545,18 @@ export type UserUncheckedCreateWithoutReferralUsagesOwnedInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferralUsagesOwnedInput = {
@@ -1101,6 +1575,10 @@ export type UserCreateWithoutReferralUsagesReceivedInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
@@ -1108,6 +1586,8 @@ export type UserCreateWithoutReferralUsagesReceivedInput = {
   referralUsagesOwned?: Prisma.ReferralUsageCreateNestedManyWithoutOwnerUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferralUsagesReceivedInput = {
@@ -1122,12 +1602,18 @@ export type UserUncheckedCreateWithoutReferralUsagesReceivedInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
   referralUsagesOwned?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutOwnerUserInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferralUsagesReceivedInput = {
@@ -1157,6 +1643,10 @@ export type UserUpdateWithoutReferralUsagesOwnedInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
@@ -1164,6 +1654,8 @@ export type UserUpdateWithoutReferralUsagesOwnedInput = {
   referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferralUsagesOwnedInput = {
@@ -1178,12 +1670,18 @@ export type UserUncheckedUpdateWithoutReferralUsagesOwnedInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReferralUsagesReceivedInput = {
@@ -1208,6 +1706,10 @@ export type UserUpdateWithoutReferralUsagesReceivedInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
@@ -1215,6 +1717,8 @@ export type UserUpdateWithoutReferralUsagesReceivedInput = {
   referralUsagesOwned?: Prisma.ReferralUsageUpdateManyWithoutOwnerUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferralUsagesReceivedInput = {
@@ -1229,12 +1733,18 @@ export type UserUncheckedUpdateWithoutReferralUsagesReceivedInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
   referralUsagesOwned?: Prisma.ReferralUsageUncheckedUpdateManyWithoutOwnerUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyReferredByUserInput = {
@@ -1248,6 +1758,10 @@ export type UserCreateManyReferredByUserInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1263,6 +1777,10 @@ export type UserUpdateWithoutReferredByUserInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referrals?: Prisma.UserUpdateManyWithoutReferredByUserNestedInput
@@ -1270,6 +1788,8 @@ export type UserUpdateWithoutReferredByUserInput = {
   referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferredByUserInput = {
@@ -1283,6 +1803,10 @@ export type UserUncheckedUpdateWithoutReferredByUserInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
@@ -1290,6 +1814,8 @@ export type UserUncheckedUpdateWithoutReferredByUserInput = {
   referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutReferredByUserInput = {
@@ -1303,6 +1829,10 @@ export type UserUncheckedUpdateManyWithoutReferredByUserInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1318,6 +1848,7 @@ export type UserCountOutputType = {
   referralUsagesReceived: number
   workerSignupOtps: number
   passwordResetTokens: number
+  addresses: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1326,6 +1857,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   referralUsagesReceived?: boolean | UserCountOutputTypeCountReferralUsagesReceivedArgs
   workerSignupOtps?: boolean | UserCountOutputTypeCountWorkerSignupOtpsArgs
   passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
+  addresses?: boolean | UserCountOutputTypeCountAddressesArgs
 }
 
 /**
@@ -1373,6 +1905,13 @@ export type UserCountOutputTypeCountPasswordResetTokensArgs<ExtArgs extends runt
   where?: Prisma.PasswordResetTokenWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAddressesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserAddressWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1386,6 +1925,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
+  profileImageKey?: boolean
+  profileImageBucket?: boolean
+  profileImageMimeType?: boolean
+  profileImageUploadedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   referredByUser?: boolean | Prisma.User$referredByUserArgs<ExtArgs>
@@ -1394,6 +1937,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   referralUsagesReceived?: boolean | Prisma.User$referralUsagesReceivedArgs<ExtArgs>
   workerSignupOtps?: boolean | Prisma.User$workerSignupOtpsArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
+  workerProfile?: boolean | Prisma.User$workerProfileArgs<ExtArgs>
+  addresses?: boolean | Prisma.User$addressesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1409,6 +1954,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
+  profileImageKey?: boolean
+  profileImageBucket?: boolean
+  profileImageMimeType?: boolean
+  profileImageUploadedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   referredByUser?: boolean | Prisma.User$referredByUserArgs<ExtArgs>
@@ -1426,6 +1975,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
+  profileImageKey?: boolean
+  profileImageBucket?: boolean
+  profileImageMimeType?: boolean
+  profileImageUploadedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   referredByUser?: boolean | Prisma.User$referredByUserArgs<ExtArgs>
@@ -1443,11 +1996,15 @@ export type UserSelectScalar = {
   firstName?: boolean
   lastName?: boolean
   phone?: boolean
+  profileImageKey?: boolean
+  profileImageBucket?: boolean
+  profileImageMimeType?: boolean
+  profileImageUploadedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "referralCode" | "referredByUserId" | "passwordHash" | "role" | "isAccountVerified" | "firstName" | "lastName" | "phone" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "referralCode" | "referredByUserId" | "passwordHash" | "role" | "isAccountVerified" | "firstName" | "lastName" | "phone" | "profileImageKey" | "profileImageBucket" | "profileImageMimeType" | "profileImageUploadedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   referredByUser?: boolean | Prisma.User$referredByUserArgs<ExtArgs>
   referrals?: boolean | Prisma.User$referralsArgs<ExtArgs>
@@ -1455,6 +2012,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   referralUsagesReceived?: boolean | Prisma.User$referralUsagesReceivedArgs<ExtArgs>
   workerSignupOtps?: boolean | Prisma.User$workerSignupOtpsArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
+  workerProfile?: boolean | Prisma.User$workerProfileArgs<ExtArgs>
+  addresses?: boolean | Prisma.User$addressesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1473,6 +2032,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     referralUsagesReceived: Prisma.$ReferralUsagePayload<ExtArgs>[]
     workerSignupOtps: Prisma.$WorkerSignupOtpPayload<ExtArgs>[]
     passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
+    workerProfile: Prisma.$WorkerProfilePayload<ExtArgs> | null
+    addresses: Prisma.$UserAddressPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1486,6 +2047,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     firstName: string | null
     lastName: string | null
     phone: string | null
+    profileImageKey: string | null
+    profileImageBucket: string | null
+    profileImageMimeType: string | null
+    profileImageUploadedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1888,6 +2453,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   referralUsagesReceived<T extends Prisma.User$referralUsagesReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$referralUsagesReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReferralUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workerSignupOtps<T extends Prisma.User$workerSignupOtpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workerSignupOtpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkerSignupOtpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordResetTokens<T extends Prisma.User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workerProfile<T extends Prisma.User$workerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workerProfileArgs<ExtArgs>>): Prisma.Prisma__WorkerProfileClient<runtime.Types.Result.GetResult<Prisma.$WorkerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  addresses<T extends Prisma.User$addressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$addressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserAddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1928,6 +2495,10 @@ export interface UserFieldRefs {
   readonly firstName: Prisma.FieldRef<"User", 'String'>
   readonly lastName: Prisma.FieldRef<"User", 'String'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
+  readonly profileImageKey: Prisma.FieldRef<"User", 'String'>
+  readonly profileImageBucket: Prisma.FieldRef<"User", 'String'>
+  readonly profileImageMimeType: Prisma.FieldRef<"User", 'String'>
+  readonly profileImageUploadedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -2462,6 +3033,49 @@ export type User$passwordResetTokensArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.PasswordResetTokenScalarFieldEnum | Prisma.PasswordResetTokenScalarFieldEnum[]
+}
+
+/**
+ * User.workerProfile
+ */
+export type User$workerProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkerProfile
+   */
+  select?: Prisma.WorkerProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkerProfile
+   */
+  omit?: Prisma.WorkerProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkerProfileInclude<ExtArgs> | null
+  where?: Prisma.WorkerProfileWhereInput
+}
+
+/**
+ * User.addresses
+ */
+export type User$addressesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserAddress
+   */
+  select?: Prisma.UserAddressSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserAddress
+   */
+  omit?: Prisma.UserAddressOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserAddressInclude<ExtArgs> | null
+  where?: Prisma.UserAddressWhereInput
+  orderBy?: Prisma.UserAddressOrderByWithRelationInput | Prisma.UserAddressOrderByWithRelationInput[]
+  cursor?: Prisma.UserAddressWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserAddressScalarFieldEnum | Prisma.UserAddressScalarFieldEnum[]
 }
 
 /**

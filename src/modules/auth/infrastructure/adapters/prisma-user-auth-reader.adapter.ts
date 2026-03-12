@@ -18,6 +18,11 @@ export class PrismaUserAuthReaderAdapter implements UserAuthReaderPort {
         passwordHash: true,
         isAccountVerified: true,
         role: true,
+        workerProfile: {
+          select: {
+            onboardingStatus: true,
+          },
+        },
       },
     });
 
@@ -33,6 +38,7 @@ export class PrismaUserAuthReaderAdapter implements UserAuthReaderPort {
       passwordHash: user.passwordHash,
       role: user.role,
       isAccountVerified: user.isAccountVerified,
+      workerOnboardingStatus: user.workerProfile?.onboardingStatus,
     };
   }
 
@@ -51,6 +57,11 @@ export class PrismaUserAuthReaderAdapter implements UserAuthReaderPort {
         passwordHash: true,
         isAccountVerified: true,
         role: true,
+        workerProfile: {
+          select: {
+            onboardingStatus: true,
+          },
+        },
       },
     });
 
@@ -66,6 +77,7 @@ export class PrismaUserAuthReaderAdapter implements UserAuthReaderPort {
       passwordHash: user.passwordHash,
       role: user.role,
       isAccountVerified: user.isAccountVerified,
+      workerOnboardingStatus: user.workerProfile?.onboardingStatus,
     };
   }
 
@@ -81,6 +93,11 @@ export class PrismaUserAuthReaderAdapter implements UserAuthReaderPort {
         passwordHash: true,
         isAccountVerified: true,
         role: true,
+        workerProfile: {
+          select: {
+            onboardingStatus: true,
+          },
+        },
       },
     });
 
@@ -96,6 +113,7 @@ export class PrismaUserAuthReaderAdapter implements UserAuthReaderPort {
       passwordHash: user.passwordHash,
       role: user.role,
       isAccountVerified: user.isAccountVerified,
+      workerOnboardingStatus: user.workerProfile?.onboardingStatus,
     };
   }
 
@@ -111,6 +129,11 @@ export class PrismaUserAuthReaderAdapter implements UserAuthReaderPort {
         passwordHash: true,
         isAccountVerified: true,
         role: true,
+        workerProfile: {
+          select: {
+            onboardingStatus: true,
+          },
+        },
       },
     });
 
@@ -126,6 +149,7 @@ export class PrismaUserAuthReaderAdapter implements UserAuthReaderPort {
       passwordHash: user.passwordHash,
       role: user.role,
       isAccountVerified: user.isAccountVerified,
+      workerOnboardingStatus: user.workerProfile?.onboardingStatus,
     };
   }
 }

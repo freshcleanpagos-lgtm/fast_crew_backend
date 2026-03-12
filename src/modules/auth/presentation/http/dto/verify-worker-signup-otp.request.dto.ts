@@ -1,11 +1,9 @@
-import { IsNotEmpty, IsString, Matches } from 'class-validator';
+import { IsEmail, Matches } from 'class-validator';
 
 export class VerifyWorkerSignupOtpRequestDto {
-  @IsString()
-  @IsNotEmpty()
-  requestId!: string;
+  @IsEmail()
+  email!: string;
 
-  @IsString()
   @Matches(/^\d{6}$/)
   otpCode!: string;
 }

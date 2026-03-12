@@ -26,7 +26,46 @@ export type ReferralUsageStatus = (typeof ReferralUsageStatus)[keyof typeof Refe
 
 
 export const OtpPurpose = {
+  CUSTOMER_SIGNUP: 'CUSTOMER_SIGNUP',
   WORKER_SIGNUP: 'WORKER_SIGNUP'
 } as const
 
 export type OtpPurpose = (typeof OtpPurpose)[keyof typeof OtpPurpose]
+
+
+export const WorkerCountry = {
+  CO: 'CO',
+  US: 'US'
+} as const
+
+export type WorkerCountry = (typeof WorkerCountry)[keyof typeof WorkerCountry]
+
+
+export const WorkerOnboardingStatus = {
+  PENDING_COUNTRY: 'PENDING_COUNTRY',
+  PENDING_PROFILE: 'PENDING_PROFILE',
+  PENDING_DOCUMENTS: 'PENDING_DOCUMENTS',
+  PENDING_OTP: 'PENDING_OTP',
+  APPROVED: 'APPROVED'
+} as const
+
+export type WorkerOnboardingStatus = (typeof WorkerOnboardingStatus)[keyof typeof WorkerOnboardingStatus]
+
+
+export const WorkerDocumentType = {
+  ID_FRONT: 'ID_FRONT',
+  ID_BACK: 'ID_BACK',
+  LIABILITY_DOCUMENT: 'LIABILITY_DOCUMENT',
+  ARL_OR_SOCIAL_SECURITY: 'ARL_OR_SOCIAL_SECURITY'
+} as const
+
+export type WorkerDocumentType = (typeof WorkerDocumentType)[keyof typeof WorkerDocumentType]
+
+
+export const WorkerDocumentStatus = {
+  UPLOADED: 'UPLOADED',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type WorkerDocumentStatus = (typeof WorkerDocumentStatus)[keyof typeof WorkerDocumentStatus]

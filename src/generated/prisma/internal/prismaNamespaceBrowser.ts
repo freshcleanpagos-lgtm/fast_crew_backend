@@ -52,6 +52,10 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  UserAddress: 'UserAddress',
+  WorkerProfile: 'WorkerProfile',
+  WorkerDocument: 'WorkerDocument',
+  WorkerBankAccount: 'WorkerBankAccount',
   PasswordResetToken: 'PasswordResetToken',
   WorkerSignupOtp: 'WorkerSignupOtp',
   ReferralUsage: 'ReferralUsage'
@@ -85,11 +89,86 @@ export const UserScalarFieldEnum = {
   firstName: 'firstName',
   lastName: 'lastName',
   phone: 'phone',
+  profileImageKey: 'profileImageKey',
+  profileImageBucket: 'profileImageBucket',
+  profileImageMimeType: 'profileImageMimeType',
+  profileImageUploadedAt: 'profileImageUploadedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const UserAddressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  label: 'label',
+  zone: 'zone',
+  street: 'street',
+  address: 'address',
+  city: 'city',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserAddressScalarFieldEnum = (typeof UserAddressScalarFieldEnum)[keyof typeof UserAddressScalarFieldEnum]
+
+
+export const WorkerProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  country: 'country',
+  idNumber: 'idNumber',
+  addressText: 'addressText',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  description: 'description',
+  isCompany: 'isCompany',
+  onboardingStatus: 'onboardingStatus',
+  submittedAt: 'submittedAt',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkerProfileScalarFieldEnum = (typeof WorkerProfileScalarFieldEnum)[keyof typeof WorkerProfileScalarFieldEnum]
+
+
+export const WorkerDocumentScalarFieldEnum = {
+  id: 'id',
+  workerProfileId: 'workerProfileId',
+  type: 'type',
+  status: 'status',
+  s3Key: 's3Key',
+  s3Bucket: 's3Bucket',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  uploadedAt: 'uploadedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkerDocumentScalarFieldEnum = (typeof WorkerDocumentScalarFieldEnum)[keyof typeof WorkerDocumentScalarFieldEnum]
+
+
+export const WorkerBankAccountScalarFieldEnum = {
+  id: 'id',
+  workerProfileId: 'workerProfileId',
+  accountHolderName: 'accountHolderName',
+  accountHolderDocumentEncrypted: 'accountHolderDocumentEncrypted',
+  accountNumberEncrypted: 'accountNumberEncrypted',
+  routingNumberEncrypted: 'routingNumberEncrypted',
+  accountNumberLast4: 'accountNumberLast4',
+  routingNumberLast4: 'routingNumberLast4',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkerBankAccountScalarFieldEnum = (typeof WorkerBankAccountScalarFieldEnum)[keyof typeof WorkerBankAccountScalarFieldEnum]
 
 
 export const PasswordResetTokenScalarFieldEnum = {

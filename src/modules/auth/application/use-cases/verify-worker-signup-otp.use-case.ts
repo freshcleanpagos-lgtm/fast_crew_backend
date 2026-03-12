@@ -4,6 +4,7 @@ import {
   AUTH_TOKEN_ISSUER,
   AUTH_USER_AUTH_READER,
   AUTH_USER_AUTH_WRITER,
+  AUTH_WORKER_ONBOARDING_REPOSITORY,
   AUTH_WORKER_SIGNUP_OTP_STORE,
 } from '../../auth.tokens';
 import type { AuthenticatedSession } from '../../domain/auth-user.type';
@@ -11,12 +12,13 @@ import type { SecretHasherPort } from '../ports/secret-hasher.port';
 import type { TokenIssuerPort } from '../ports/token-issuer.port';
 import type { UserAuthReaderPort } from '../ports/user-auth-reader.port';
 import type { UserAuthWriterPort } from '../ports/user-auth-writer.port';
+import type { WorkerOnboardingRepositoryPort } from '../ports/worker-onboarding-repository.port';
 import type { WorkerSignupOtpStorePort } from '../ports/worker-signup-otp-store.port';
 
 const MAX_OTP_ATTEMPTS = 5;
 
 export interface VerifyWorkerSignupOtpCommand {
-  requestId: string;
+  email: string;
   otpCode: string;
 }
 
@@ -31,14 +33,27 @@ export class VerifyWorkerSignupOtpUseCase {
     private readonly userAuthReader: UserAuthReaderPort,
     @Inject(AUTH_USER_AUTH_WRITER)
     private readonly userAuthWriter: UserAuthWriterPort,
+    @Inject(AUTH_WORKER_ONBOARDING_REPOSITORY)
+    private readonly workerOnboardingRepository: WorkerOnboardingRepositoryPort,
     @Inject(AUTH_TOKEN_ISSUER)
     private readonly tokenIssuer: TokenIssuerPort,
   ) {}
 
   async execute(command: VerifyWorkerSignupOtpCommand): Promise<AuthenticatedSession> {
-    const challenge = await this.workerSignupOtpStore.findById(command.requestId);
-    if (!challenge) {
+    const email = command.email.trim().toLowerCase();
+    const user = await this.userAuthReader.findByEmail(email);
+    if (!user) {
       throw new UnauthorizedException('Invalid OTP request');
+    }
+
+    if (user.isAccountVerified) {
+      throw new BadRequestException('Account is already verified');
+    }
+
+    const purpose = user.role === 'WORKER' ? 'WORKER_SIGNUP' : 'CUSTOMER_SIGNUP';
+    const challenge = await this.workerSignupOtpStore.findLatestActiveByUserAndPurpose(user.id, purpose);
+    if (!challenge) {
+      throw new UnauthorizedException('OTP request not found');
     }
 
     if (challenge.consumedAt) {
@@ -63,9 +78,8 @@ export class VerifyWorkerSignupOtpUseCase {
     await this.userAuthWriter.markAccountVerified(challenge.userId);
     await this.workerSignupOtpStore.markConsumed(challenge.id);
 
-    const user = await this.userAuthReader.findById(challenge.userId);
-    if (!user) {
-      throw new UnauthorizedException('User not found');
+    if (user.role === 'WORKER') {
+      await this.workerOnboardingRepository.setOnboardingStatus(challenge.userId, 'APPROVED');
     }
 
     const accessToken = await this.tokenIssuer.issueAccessToken({
@@ -84,6 +98,7 @@ export class VerifyWorkerSignupOtpUseCase {
         role: user.role,
         referralCode: user.referralCode,
         isAccountVerified: true,
+        workerOnboardingStatus: user.role === 'WORKER' ? 'APPROVED' : user.workerOnboardingStatus,
       },
     };
   }

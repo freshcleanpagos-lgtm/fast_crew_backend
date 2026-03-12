@@ -20,7 +20,34 @@ enum ReferralUsageStatus {
 }
 
 enum OtpPurpose {
+  CUSTOMER_SIGNUP
   WORKER_SIGNUP
+}
+
+enum WorkerCountry {
+  CO
+  US
+}
+
+enum WorkerOnboardingStatus {
+  PENDING_COUNTRY
+  PENDING_PROFILE
+  PENDING_DOCUMENTS
+  PENDING_OTP
+  APPROVED
+}
+
+enum WorkerDocumentType {
+  ID_FRONT
+  ID_BACK
+  LIABILITY_DOCUMENT
+  ARL_OR_SOCIAL_SECURITY
+}
+
+enum WorkerDocumentStatus {
+  UPLOADED
+  VERIFIED
+  REJECTED
 }
 
 model User {
@@ -35,16 +62,99 @@ model User {
   firstName    String?
   lastName     String?
   phone        String?
+  profileImageKey String?
+  profileImageBucket String?
+  profileImageMimeType String?
+  profileImageUploadedAt DateTime?
   referredByUser User?  @relation("UserReferrals", fields: [referredByUserId], references: [id], onDelete: SetNull)
   referrals      User[] @relation("UserReferrals")
   referralUsagesOwned    ReferralUsage[] @relation("ReferralOwner")
   referralUsagesReceived ReferralUsage[] @relation("ReferralReceiver")
   workerSignupOtps WorkerSignupOtp[]
   passwordResetTokens PasswordResetToken[]
+  workerProfile WorkerProfile?
+  addresses UserAddress[]
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
   @@index([referredByUserId])
+}
+
+model UserAddress {
+  id        String   @id @default(uuid())
+  userId    String
+  label     String?
+  zone      String?
+  street    String?
+  address   String?
+  city      String?
+  latitude  Float?
+  longitude Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([city])
+}
+
+model WorkerProfile {
+  id              String                 @id @default(uuid())
+  userId          String                 @unique
+  country         WorkerCountry?
+  idNumber        String?
+  addressText     String?
+  latitude        Float?
+  longitude       Float?
+  description     String?
+  isCompany       Boolean?
+  onboardingStatus WorkerOnboardingStatus @default(PENDING_COUNTRY)
+  submittedAt     DateTime?
+  approvedAt      DateTime?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documents    WorkerDocument[]
+  bankAccounts WorkerBankAccount[]
+}
+
+model WorkerDocument {
+  id              String               @id @default(uuid())
+  workerProfileId String
+  type            WorkerDocumentType
+  status          WorkerDocumentStatus @default(UPLOADED)
+  s3Key           String
+  s3Bucket        String
+  mimeType        String
+  sizeBytes       Int?
+  uploadedAt      DateTime             @default(now())
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  workerProfile WorkerProfile @relation(fields: [workerProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([workerProfileId, type])
+  @@index([workerProfileId])
+}
+
+model WorkerBankAccount {
+  id                              String   @id @default(uuid())
+  workerProfileId                 String
+  accountHolderName               String
+  accountHolderDocumentEncrypted  String
+  accountNumberEncrypted          String
+  routingNumberEncrypted          String
+  accountNumberLast4              String
+  routingNumberLast4              String
+  isPrimary                       Boolean  @default(true)
+  createdAt                       DateTime @default(now())
+  updatedAt                       DateTime @updatedAt
+
+  workerProfile WorkerProfile @relation(fields: [workerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([workerProfileId])
 }
 
 model PasswordResetToken {

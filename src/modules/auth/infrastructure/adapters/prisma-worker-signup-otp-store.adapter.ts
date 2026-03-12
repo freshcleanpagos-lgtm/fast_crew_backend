@@ -14,6 +14,7 @@ export class PrismaWorkerSignupOtpStoreAdapter implements WorkerSignupOtpStorePo
     const created = await this.prisma.workerSignupOtp.create({
       data: {
         userId: input.userId,
+        purpose: input.purpose,
         codeHash: input.codeHash,
         expiresAt: input.expiresAt,
       },
@@ -21,11 +22,37 @@ export class PrismaWorkerSignupOtpStoreAdapter implements WorkerSignupOtpStorePo
     return this.toDomain(created);
   }
 
-  async findById(challengeId: string): Promise<WorkerSignupOtpChallenge | null> {
-    const found = await this.prisma.workerSignupOtp.findUnique({
-      where: { id: challengeId },
+  async findLatestActiveByUserAndPurpose(
+    userId: string,
+    purpose: 'CUSTOMER_SIGNUP' | 'WORKER_SIGNUP',
+  ): Promise<WorkerSignupOtpChallenge | null> {
+    const found = await this.prisma.workerSignupOtp.findFirst({
+      where: {
+        userId,
+        purpose,
+        consumedAt: null,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
     });
     return found ? this.toDomain(found) : null;
+  }
+
+  async invalidateActiveByUserAndPurpose(
+    userId: string,
+    purpose: 'CUSTOMER_SIGNUP' | 'WORKER_SIGNUP',
+  ): Promise<void> {
+    await this.prisma.workerSignupOtp.updateMany({
+      where: {
+        userId,
+        purpose,
+        consumedAt: null,
+      },
+      data: {
+        consumedAt: new Date(),
+      },
+    });
   }
 
   async incrementAttempts(challengeId: string): Promise<void> {
@@ -51,6 +78,7 @@ export class PrismaWorkerSignupOtpStoreAdapter implements WorkerSignupOtpStorePo
   private toDomain(record: {
     id: string;
     userId: string;
+    purpose: 'CUSTOMER_SIGNUP' | 'WORKER_SIGNUP';
     codeHash: string;
     attempts: number;
     expiresAt: Date;
@@ -59,6 +87,7 @@ export class PrismaWorkerSignupOtpStoreAdapter implements WorkerSignupOtpStorePo
     return {
       id: record.id,
       userId: record.userId,
+      purpose: record.purpose,
       codeHash: record.codeHash,
       attempts: record.attempts,
       expiresAt: record.expiresAt,

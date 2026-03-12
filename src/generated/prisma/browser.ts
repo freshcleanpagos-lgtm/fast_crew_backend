@@ -23,6 +23,26 @@ export * from './enums';
  */
 export type User = Prisma.UserModel
 /**
+ * Model UserAddress
+ * 
+ */
+export type UserAddress = Prisma.UserAddressModel
+/**
+ * Model WorkerProfile
+ * 
+ */
+export type WorkerProfile = Prisma.WorkerProfileModel
+/**
+ * Model WorkerDocument
+ * 
+ */
+export type WorkerDocument = Prisma.WorkerDocumentModel
+/**
+ * Model WorkerBankAccount
+ * 
+ */
+export type WorkerBankAccount = Prisma.WorkerBankAccountModel
+/**
  * Model PasswordResetToken
  * 
  */

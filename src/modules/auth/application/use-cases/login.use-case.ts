@@ -34,8 +34,8 @@ export class LoginUseCase {
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    if (user.role === 'WORKER' && !user.isAccountVerified) {
-      throw new UnauthorizedException('Worker account requires OTP verification');
+    if (!user.isAccountVerified && user.role !== 'ADMIN') {
+      throw new UnauthorizedException('Account requires OTP verification');
     }
 
     const accessToken = await this.tokenIssuer.issueAccessToken({
@@ -54,6 +54,7 @@ export class LoginUseCase {
         role: user.role,
         referralCode: user.referralCode,
         isAccountVerified: user.isAccountVerified,
+        workerOnboardingStatus: user.workerOnboardingStatus,
       },
     };
   }

@@ -48,4 +48,9 @@ export class RegisterRequestDto {
   @MaxLength(20)
   @Matches(/^[A-Z0-9]+$/i)
   referralCode?: string;
+
+  @IsOptional()
+  @IsString()
+  @Matches(/^image\/(jpeg|jpg|png|webp)$/i)
+  profileImageMimeType?: string;
 }

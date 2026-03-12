@@ -1,3 +1,4 @@
+import type { EmailSenderPort } from '../ports/email-sender.port';
 import { RequestPasswordResetUseCase } from './request-password-reset.use-case';
 import type { PasswordResetTokenStorePort } from '../ports/password-reset-token-store.port';
 import type { SecretHasherPort } from '../ports/secret-hasher.port';
@@ -16,6 +17,10 @@ describe('RequestPasswordResetUseCase', () => {
     matches: jest.fn(),
   };
 
+  const emailSender: jest.Mocked<EmailSenderPort> = {
+    send: jest.fn(),
+  };
+
   const resetTokenStore: jest.Mocked<PasswordResetTokenStorePort> = {
     createToken: jest.fn(),
     findByTokenHash: jest.fn(),
@@ -26,6 +31,7 @@ describe('RequestPasswordResetUseCase', () => {
   const makeUseCase = () =>
     new RequestPasswordResetUseCase(
       userAuthReader as UserAuthReaderPort,
+      emailSender as EmailSenderPort,
       secretHasher as SecretHasherPort,
       resetTokenStore as PasswordResetTokenStorePort,
     );
@@ -68,6 +74,7 @@ describe('RequestPasswordResetUseCase', () => {
 
     expect(resetTokenStore.invalidateActiveTokensForUser).toHaveBeenCalledWith('u1');
     expect(resetTokenStore.createToken).toHaveBeenCalled();
+    expect(emailSender.send).toHaveBeenCalled();
     expect(result.requestId).toBe('r1');
   });
 });
