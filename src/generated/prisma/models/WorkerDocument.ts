@@ -549,14 +549,6 @@ export type EnumWorkerDocumentStatusFieldUpdateOperationsInput = {
   set?: $Enums.WorkerDocumentStatus
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type WorkerDocumentCreateWithoutWorkerProfileInput = {
   id?: string
   type: $Enums.WorkerDocumentType

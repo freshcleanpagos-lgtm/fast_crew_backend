@@ -52,8 +52,16 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  CreditPackage: 'CreditPackage',
+  CreditPackagePrice: 'CreditPackagePrice',
+  UserCreditWallet: 'UserCreditWallet',
+  CreditTransaction: 'CreditTransaction',
+  CreditPurchase: 'CreditPurchase',
+  CreditUsageRule: 'CreditUsageRule',
   UserAddress: 'UserAddress',
   WorkerProfile: 'WorkerProfile',
+  BadgeCatalog: 'BadgeCatalog',
+  WorkerBadge: 'WorkerBadge',
   WorkerDocument: 'WorkerDocument',
   WorkerBankAccount: 'WorkerBankAccount',
   PasswordResetToken: 'PasswordResetToken',
@@ -100,6 +108,104 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const CreditPackageScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  creditsAmount: 'creditsAmount',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditPackageScalarFieldEnum = (typeof CreditPackageScalarFieldEnum)[keyof typeof CreditPackageScalarFieldEnum]
+
+
+export const CreditPackagePriceScalarFieldEnum = {
+  id: 'id',
+  packageId: 'packageId',
+  countryCode: 'countryCode',
+  currencyCode: 'currencyCode',
+  amountMinor: 'amountMinor',
+  isActive: 'isActive',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditPackagePriceScalarFieldEnum = (typeof CreditPackagePriceScalarFieldEnum)[keyof typeof CreditPackagePriceScalarFieldEnum]
+
+
+export const UserCreditWalletScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  balance: 'balance',
+  lifetimePurchased: 'lifetimePurchased',
+  lifetimeConsumed: 'lifetimeConsumed',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserCreditWalletScalarFieldEnum = (typeof UserCreditWalletScalarFieldEnum)[keyof typeof UserCreditWalletScalarFieldEnum]
+
+
+export const CreditTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  walletId: 'walletId',
+  type: 'type',
+  direction: 'direction',
+  creditsAmount: 'creditsAmount',
+  balanceBefore: 'balanceBefore',
+  balanceAfter: 'balanceAfter',
+  status: 'status',
+  description: 'description',
+  referenceType: 'referenceType',
+  referenceId: 'referenceId',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type CreditTransactionScalarFieldEnum = (typeof CreditTransactionScalarFieldEnum)[keyof typeof CreditTransactionScalarFieldEnum]
+
+
+export const CreditPurchaseScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  packageId: 'packageId',
+  packagePriceId: 'packagePriceId',
+  countryCode: 'countryCode',
+  currencyCode: 'currencyCode',
+  amountMinor: 'amountMinor',
+  creditsAmount: 'creditsAmount',
+  paymentProvider: 'paymentProvider',
+  paymentReference: 'paymentReference',
+  status: 'status',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditPurchaseScalarFieldEnum = (typeof CreditPurchaseScalarFieldEnum)[keyof typeof CreditPurchaseScalarFieldEnum]
+
+
+export const CreditUsageRuleScalarFieldEnum = {
+  id: 'id',
+  serviceKey: 'serviceKey',
+  displayName: 'displayName',
+  description: 'description',
+  creditsRequired: 'creditsRequired',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditUsageRuleScalarFieldEnum = (typeof CreditUsageRuleScalarFieldEnum)[keyof typeof CreditUsageRuleScalarFieldEnum]
+
+
 export const UserAddressScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -121,12 +227,17 @@ export const WorkerProfileScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   country: 'country',
+  workerType: 'workerType',
+  serviceCategory: 'serviceCategory',
   idNumber: 'idNumber',
   addressText: 'addressText',
   latitude: 'latitude',
   longitude: 'longitude',
   description: 'description',
+  experienceYears: 'experienceYears',
+  specialties: 'specialties',
   isCompany: 'isCompany',
+  hasCompletedRequiredDocuments: 'hasCompletedRequiredDocuments',
   onboardingStatus: 'onboardingStatus',
   submittedAt: 'submittedAt',
   approvedAt: 'approvedAt',
@@ -135,6 +246,41 @@ export const WorkerProfileScalarFieldEnum = {
 } as const
 
 export type WorkerProfileScalarFieldEnum = (typeof WorkerProfileScalarFieldEnum)[keyof typeof WorkerProfileScalarFieldEnum]
+
+
+export const BadgeCatalogScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  label: 'label',
+  description: 'description',
+  category: 'category',
+  roleScope: 'roleScope',
+  icon: 'icon',
+  color: 'color',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  requirements: 'requirements',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BadgeCatalogScalarFieldEnum = (typeof BadgeCatalogScalarFieldEnum)[keyof typeof BadgeCatalogScalarFieldEnum]
+
+
+export const WorkerBadgeScalarFieldEnum = {
+  id: 'id',
+  workerProfileId: 'workerProfileId',
+  badgeId: 'badgeId',
+  status: 'status',
+  earnedAt: 'earnedAt',
+  revokedAt: 'revokedAt',
+  source: 'source',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkerBadgeScalarFieldEnum = (typeof WorkerBadgeScalarFieldEnum)[keyof typeof WorkerBadgeScalarFieldEnum]
 
 
 export const WorkerDocumentScalarFieldEnum = {
@@ -157,6 +303,8 @@ export type WorkerDocumentScalarFieldEnum = (typeof WorkerDocumentScalarFieldEnu
 export const WorkerBankAccountScalarFieldEnum = {
   id: 'id',
   workerProfileId: 'workerProfileId',
+  bankName: 'bankName',
+  accountType: 'accountType',
   accountHolderName: 'accountHolderName',
   accountHolderDocumentEncrypted: 'accountHolderDocumentEncrypted',
   accountNumberEncrypted: 'accountNumberEncrypted',
@@ -222,6 +370,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -236,4 +392,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

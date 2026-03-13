@@ -16,6 +16,7 @@ export interface AuthUserRecord {
   role: AuthUserRole;
   isAccountVerified: boolean;
   workerOnboardingStatus?: WorkerOnboardingStatus;
+  hasCompletedRequiredDocuments?: boolean;
 }
 
 export interface AuthenticatedSession {
@@ -30,6 +31,7 @@ export interface AuthenticatedSession {
     referralCode: string;
     isAccountVerified: boolean;
     workerOnboardingStatus?: WorkerOnboardingStatus;
+    hasCompletedRequiredDocuments?: boolean;
   };
 }
 
@@ -54,6 +56,7 @@ export interface WorkerOtpVerificationPending {
     referralCode: string;
     isAccountVerified: boolean;
     workerOnboardingStatus?: WorkerOnboardingStatus;
+    hasCompletedRequiredDocuments?: boolean;
   };
 }
 
@@ -69,5 +72,28 @@ export interface WorkerOnboardingPending {
     referralCode: string;
     isAccountVerified: boolean;
     workerOnboardingStatus: WorkerOnboardingStatus;
+    hasCompletedRequiredDocuments?: boolean;
+  };
+}
+
+export interface WorkerRegistrationPendingVerification {
+  message: string;
+  verificationRequired: true;
+  channel: 'otp';
+  expiresInSeconds: number;
+  otpCode?: string;
+  user: {
+    id: string;
+    email: string;
+    username: string;
+    role: 'WORKER';
+    referralCode: string;
+    isAccountVerified: false;
+    hasCompletedRequiredDocuments: boolean;
+  };
+  workerProfile: {
+    id: string;
+    onboardingStatus: 'PENDING_OTP';
+    hasCompletedRequiredDocuments: boolean;
   };
 }

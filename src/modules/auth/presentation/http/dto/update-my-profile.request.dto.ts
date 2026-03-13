@@ -11,7 +11,7 @@ import {
   Min,
 } from 'class-validator';
 
-const WORKER_COUNTRIES = ['CO', 'US'] as const;
+const WORKER_COUNTRIES = ['BO', 'CO', 'US'] as const;
 
 export class UpdateMyProfileRequestDto {
   @IsOptional()

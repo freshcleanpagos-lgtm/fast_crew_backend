@@ -29,23 +29,29 @@ export type AggregateWorkerProfile = {
 export type WorkerProfileAvgAggregateOutputType = {
   latitude: number | null
   longitude: number | null
+  experienceYears: number | null
 }
 
 export type WorkerProfileSumAggregateOutputType = {
   latitude: number | null
   longitude: number | null
+  experienceYears: number | null
 }
 
 export type WorkerProfileMinAggregateOutputType = {
   id: string | null
   userId: string | null
   country: $Enums.WorkerCountry | null
+  workerType: string | null
+  serviceCategory: string | null
   idNumber: string | null
   addressText: string | null
   latitude: number | null
   longitude: number | null
   description: string | null
+  experienceYears: number | null
   isCompany: boolean | null
+  hasCompletedRequiredDocuments: boolean | null
   onboardingStatus: $Enums.WorkerOnboardingStatus | null
   submittedAt: Date | null
   approvedAt: Date | null
@@ -57,12 +63,16 @@ export type WorkerProfileMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   country: $Enums.WorkerCountry | null
+  workerType: string | null
+  serviceCategory: string | null
   idNumber: string | null
   addressText: string | null
   latitude: number | null
   longitude: number | null
   description: string | null
+  experienceYears: number | null
   isCompany: boolean | null
+  hasCompletedRequiredDocuments: boolean | null
   onboardingStatus: $Enums.WorkerOnboardingStatus | null
   submittedAt: Date | null
   approvedAt: Date | null
@@ -74,12 +84,17 @@ export type WorkerProfileCountAggregateOutputType = {
   id: number
   userId: number
   country: number
+  workerType: number
+  serviceCategory: number
   idNumber: number
   addressText: number
   latitude: number
   longitude: number
   description: number
+  experienceYears: number
+  specialties: number
   isCompany: number
+  hasCompletedRequiredDocuments: number
   onboardingStatus: number
   submittedAt: number
   approvedAt: number
@@ -92,23 +107,29 @@ export type WorkerProfileCountAggregateOutputType = {
 export type WorkerProfileAvgAggregateInputType = {
   latitude?: true
   longitude?: true
+  experienceYears?: true
 }
 
 export type WorkerProfileSumAggregateInputType = {
   latitude?: true
   longitude?: true
+  experienceYears?: true
 }
 
 export type WorkerProfileMinAggregateInputType = {
   id?: true
   userId?: true
   country?: true
+  workerType?: true
+  serviceCategory?: true
   idNumber?: true
   addressText?: true
   latitude?: true
   longitude?: true
   description?: true
+  experienceYears?: true
   isCompany?: true
+  hasCompletedRequiredDocuments?: true
   onboardingStatus?: true
   submittedAt?: true
   approvedAt?: true
@@ -120,12 +141,16 @@ export type WorkerProfileMaxAggregateInputType = {
   id?: true
   userId?: true
   country?: true
+  workerType?: true
+  serviceCategory?: true
   idNumber?: true
   addressText?: true
   latitude?: true
   longitude?: true
   description?: true
+  experienceYears?: true
   isCompany?: true
+  hasCompletedRequiredDocuments?: true
   onboardingStatus?: true
   submittedAt?: true
   approvedAt?: true
@@ -137,12 +162,17 @@ export type WorkerProfileCountAggregateInputType = {
   id?: true
   userId?: true
   country?: true
+  workerType?: true
+  serviceCategory?: true
   idNumber?: true
   addressText?: true
   latitude?: true
   longitude?: true
   description?: true
+  experienceYears?: true
+  specialties?: true
   isCompany?: true
+  hasCompletedRequiredDocuments?: true
   onboardingStatus?: true
   submittedAt?: true
   approvedAt?: true
@@ -241,12 +271,17 @@ export type WorkerProfileGroupByOutputType = {
   id: string
   userId: string
   country: $Enums.WorkerCountry | null
+  workerType: string | null
+  serviceCategory: string | null
   idNumber: string | null
   addressText: string | null
   latitude: number | null
   longitude: number | null
   description: string | null
+  experienceYears: number | null
+  specialties: runtime.JsonValue | null
   isCompany: boolean | null
+  hasCompletedRequiredDocuments: boolean
   onboardingStatus: $Enums.WorkerOnboardingStatus
   submittedAt: Date | null
   approvedAt: Date | null
@@ -281,12 +316,17 @@ export type WorkerProfileWhereInput = {
   id?: Prisma.StringFilter<"WorkerProfile"> | string
   userId?: Prisma.StringFilter<"WorkerProfile"> | string
   country?: Prisma.EnumWorkerCountryNullableFilter<"WorkerProfile"> | $Enums.WorkerCountry | null
+  workerType?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
+  serviceCategory?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   idNumber?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   addressText?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   latitude?: Prisma.FloatNullableFilter<"WorkerProfile"> | number | null
   longitude?: Prisma.FloatNullableFilter<"WorkerProfile"> | number | null
   description?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
+  experienceYears?: Prisma.IntNullableFilter<"WorkerProfile"> | number | null
+  specialties?: Prisma.JsonNullableFilter<"WorkerProfile">
   isCompany?: Prisma.BoolNullableFilter<"WorkerProfile"> | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFilter<"WorkerProfile"> | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFilter<"WorkerProfile"> | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.DateTimeNullableFilter<"WorkerProfile"> | Date | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"WorkerProfile"> | Date | string | null
@@ -295,18 +335,24 @@ export type WorkerProfileWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   documents?: Prisma.WorkerDocumentListRelationFilter
   bankAccounts?: Prisma.WorkerBankAccountListRelationFilter
+  badges?: Prisma.WorkerBadgeListRelationFilter
 }
 
 export type WorkerProfileOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   country?: Prisma.SortOrderInput | Prisma.SortOrder
+  workerType?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceCategory?: Prisma.SortOrderInput | Prisma.SortOrder
   idNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   addressText?: Prisma.SortOrderInput | Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  experienceYears?: Prisma.SortOrderInput | Prisma.SortOrder
+  specialties?: Prisma.SortOrderInput | Prisma.SortOrder
   isCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  hasCompletedRequiredDocuments?: Prisma.SortOrder
   onboardingStatus?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -315,6 +361,7 @@ export type WorkerProfileOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   documents?: Prisma.WorkerDocumentOrderByRelationAggregateInput
   bankAccounts?: Prisma.WorkerBankAccountOrderByRelationAggregateInput
+  badges?: Prisma.WorkerBadgeOrderByRelationAggregateInput
 }
 
 export type WorkerProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -324,12 +371,17 @@ export type WorkerProfileWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.WorkerProfileWhereInput[]
   NOT?: Prisma.WorkerProfileWhereInput | Prisma.WorkerProfileWhereInput[]
   country?: Prisma.EnumWorkerCountryNullableFilter<"WorkerProfile"> | $Enums.WorkerCountry | null
+  workerType?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
+  serviceCategory?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   idNumber?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   addressText?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   latitude?: Prisma.FloatNullableFilter<"WorkerProfile"> | number | null
   longitude?: Prisma.FloatNullableFilter<"WorkerProfile"> | number | null
   description?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
+  experienceYears?: Prisma.IntNullableFilter<"WorkerProfile"> | number | null
+  specialties?: Prisma.JsonNullableFilter<"WorkerProfile">
   isCompany?: Prisma.BoolNullableFilter<"WorkerProfile"> | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFilter<"WorkerProfile"> | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFilter<"WorkerProfile"> | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.DateTimeNullableFilter<"WorkerProfile"> | Date | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"WorkerProfile"> | Date | string | null
@@ -338,18 +390,24 @@ export type WorkerProfileWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   documents?: Prisma.WorkerDocumentListRelationFilter
   bankAccounts?: Prisma.WorkerBankAccountListRelationFilter
+  badges?: Prisma.WorkerBadgeListRelationFilter
 }, "id" | "userId">
 
 export type WorkerProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   country?: Prisma.SortOrderInput | Prisma.SortOrder
+  workerType?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceCategory?: Prisma.SortOrderInput | Prisma.SortOrder
   idNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   addressText?: Prisma.SortOrderInput | Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  experienceYears?: Prisma.SortOrderInput | Prisma.SortOrder
+  specialties?: Prisma.SortOrderInput | Prisma.SortOrder
   isCompany?: Prisma.SortOrderInput | Prisma.SortOrder
+  hasCompletedRequiredDocuments?: Prisma.SortOrder
   onboardingStatus?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -369,12 +427,17 @@ export type WorkerProfileScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"WorkerProfile"> | string
   userId?: Prisma.StringWithAggregatesFilter<"WorkerProfile"> | string
   country?: Prisma.EnumWorkerCountryNullableWithAggregatesFilter<"WorkerProfile"> | $Enums.WorkerCountry | null
+  workerType?: Prisma.StringNullableWithAggregatesFilter<"WorkerProfile"> | string | null
+  serviceCategory?: Prisma.StringNullableWithAggregatesFilter<"WorkerProfile"> | string | null
   idNumber?: Prisma.StringNullableWithAggregatesFilter<"WorkerProfile"> | string | null
   addressText?: Prisma.StringNullableWithAggregatesFilter<"WorkerProfile"> | string | null
   latitude?: Prisma.FloatNullableWithAggregatesFilter<"WorkerProfile"> | number | null
   longitude?: Prisma.FloatNullableWithAggregatesFilter<"WorkerProfile"> | number | null
   description?: Prisma.StringNullableWithAggregatesFilter<"WorkerProfile"> | string | null
+  experienceYears?: Prisma.IntNullableWithAggregatesFilter<"WorkerProfile"> | number | null
+  specialties?: Prisma.JsonNullableWithAggregatesFilter<"WorkerProfile">
   isCompany?: Prisma.BoolNullableWithAggregatesFilter<"WorkerProfile"> | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolWithAggregatesFilter<"WorkerProfile"> | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusWithAggregatesFilter<"WorkerProfile"> | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"WorkerProfile"> | Date | string | null
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"WorkerProfile"> | Date | string | null
@@ -385,12 +448,17 @@ export type WorkerProfileScalarWhereWithAggregatesInput = {
 export type WorkerProfileCreateInput = {
   id?: string
   country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
   idNumber?: string | null
   addressText?: string | null
   latitude?: number | null
   longitude?: number | null
   description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: $Enums.WorkerOnboardingStatus
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -399,18 +467,24 @@ export type WorkerProfileCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
   documents?: Prisma.WorkerDocumentCreateNestedManyWithoutWorkerProfileInput
   bankAccounts?: Prisma.WorkerBankAccountCreateNestedManyWithoutWorkerProfileInput
+  badges?: Prisma.WorkerBadgeCreateNestedManyWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateInput = {
   id?: string
   userId: string
   country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
   idNumber?: string | null
   addressText?: string | null
   latitude?: number | null
   longitude?: number | null
   description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: $Enums.WorkerOnboardingStatus
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -418,17 +492,23 @@ export type WorkerProfileUncheckedCreateInput = {
   updatedAt?: Date | string
   documents?: Prisma.WorkerDocumentUncheckedCreateNestedManyWithoutWorkerProfileInput
   bankAccounts?: Prisma.WorkerBankAccountUncheckedCreateNestedManyWithoutWorkerProfileInput
+  badges?: Prisma.WorkerBadgeUncheckedCreateNestedManyWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -437,18 +517,24 @@ export type WorkerProfileUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutWorkerProfileNestedInput
   documents?: Prisma.WorkerDocumentUpdateManyWithoutWorkerProfileNestedInput
   bankAccounts?: Prisma.WorkerBankAccountUpdateManyWithoutWorkerProfileNestedInput
+  badges?: Prisma.WorkerBadgeUpdateManyWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -456,18 +542,24 @@ export type WorkerProfileUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.WorkerDocumentUncheckedUpdateManyWithoutWorkerProfileNestedInput
   bankAccounts?: Prisma.WorkerBankAccountUncheckedUpdateManyWithoutWorkerProfileNestedInput
+  badges?: Prisma.WorkerBadgeUncheckedUpdateManyWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileCreateManyInput = {
   id?: string
   userId: string
   country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
   idNumber?: string | null
   addressText?: string | null
   latitude?: number | null
   longitude?: number | null
   description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: $Enums.WorkerOnboardingStatus
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -478,12 +570,17 @@ export type WorkerProfileCreateManyInput = {
 export type WorkerProfileUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -495,12 +592,17 @@ export type WorkerProfileUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -517,12 +619,17 @@ export type WorkerProfileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  workerType?: Prisma.SortOrder
+  serviceCategory?: Prisma.SortOrder
   idNumber?: Prisma.SortOrder
   addressText?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrder
+  specialties?: Prisma.SortOrder
   isCompany?: Prisma.SortOrder
+  hasCompletedRequiredDocuments?: Prisma.SortOrder
   onboardingStatus?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
@@ -533,18 +640,23 @@ export type WorkerProfileCountOrderByAggregateInput = {
 export type WorkerProfileAvgOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrder
 }
 
 export type WorkerProfileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  workerType?: Prisma.SortOrder
+  serviceCategory?: Prisma.SortOrder
   idNumber?: Prisma.SortOrder
   addressText?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrder
   isCompany?: Prisma.SortOrder
+  hasCompletedRequiredDocuments?: Prisma.SortOrder
   onboardingStatus?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
@@ -556,12 +668,16 @@ export type WorkerProfileMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  workerType?: Prisma.SortOrder
+  serviceCategory?: Prisma.SortOrder
   idNumber?: Prisma.SortOrder
   addressText?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrder
   isCompany?: Prisma.SortOrder
+  hasCompletedRequiredDocuments?: Prisma.SortOrder
   onboardingStatus?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
@@ -572,6 +688,7 @@ export type WorkerProfileMinOrderByAggregateInput = {
 export type WorkerProfileSumOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  experienceYears?: Prisma.SortOrder
 }
 
 export type WorkerProfileScalarRelationFilter = {
@@ -615,12 +732,34 @@ export type NullableEnumWorkerCountryFieldUpdateOperationsInput = {
   set?: $Enums.WorkerCountry | null
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type NullableBoolFieldUpdateOperationsInput = {
   set?: boolean | null
 }
 
 export type EnumWorkerOnboardingStatusFieldUpdateOperationsInput = {
   set?: $Enums.WorkerOnboardingStatus
+}
+
+export type WorkerProfileCreateNestedOneWithoutBadgesInput = {
+  create?: Prisma.XOR<Prisma.WorkerProfileCreateWithoutBadgesInput, Prisma.WorkerProfileUncheckedCreateWithoutBadgesInput>
+  connectOrCreate?: Prisma.WorkerProfileCreateOrConnectWithoutBadgesInput
+  connect?: Prisma.WorkerProfileWhereUniqueInput
+}
+
+export type WorkerProfileUpdateOneRequiredWithoutBadgesNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkerProfileCreateWithoutBadgesInput, Prisma.WorkerProfileUncheckedCreateWithoutBadgesInput>
+  connectOrCreate?: Prisma.WorkerProfileCreateOrConnectWithoutBadgesInput
+  upsert?: Prisma.WorkerProfileUpsertWithoutBadgesInput
+  connect?: Prisma.WorkerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkerProfileUpdateToOneWithWhereWithoutBadgesInput, Prisma.WorkerProfileUpdateWithoutBadgesInput>, Prisma.WorkerProfileUncheckedUpdateWithoutBadgesInput>
 }
 
 export type WorkerProfileCreateNestedOneWithoutDocumentsInput = {
@@ -654,12 +793,17 @@ export type WorkerProfileUpdateOneRequiredWithoutBankAccountsNestedInput = {
 export type WorkerProfileCreateWithoutUserInput = {
   id?: string
   country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
   idNumber?: string | null
   addressText?: string | null
   latitude?: number | null
   longitude?: number | null
   description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: $Enums.WorkerOnboardingStatus
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -667,17 +811,23 @@ export type WorkerProfileCreateWithoutUserInput = {
   updatedAt?: Date | string
   documents?: Prisma.WorkerDocumentCreateNestedManyWithoutWorkerProfileInput
   bankAccounts?: Prisma.WorkerBankAccountCreateNestedManyWithoutWorkerProfileInput
+  badges?: Prisma.WorkerBadgeCreateNestedManyWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutUserInput = {
   id?: string
   country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
   idNumber?: string | null
   addressText?: string | null
   latitude?: number | null
   longitude?: number | null
   description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: $Enums.WorkerOnboardingStatus
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -685,6 +835,7 @@ export type WorkerProfileUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   documents?: Prisma.WorkerDocumentUncheckedCreateNestedManyWithoutWorkerProfileInput
   bankAccounts?: Prisma.WorkerBankAccountUncheckedCreateNestedManyWithoutWorkerProfileInput
+  badges?: Prisma.WorkerBadgeUncheckedCreateNestedManyWithoutWorkerProfileInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutUserInput = {
@@ -706,12 +857,17 @@ export type WorkerProfileUpdateToOneWithWhereWithoutUserInput = {
 export type WorkerProfileUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -719,17 +875,136 @@ export type WorkerProfileUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.WorkerDocumentUpdateManyWithoutWorkerProfileNestedInput
   bankAccounts?: Prisma.WorkerBankAccountUpdateManyWithoutWorkerProfileNestedInput
+  badges?: Prisma.WorkerBadgeUpdateManyWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.WorkerDocumentUncheckedUpdateManyWithoutWorkerProfileNestedInput
+  bankAccounts?: Prisma.WorkerBankAccountUncheckedUpdateManyWithoutWorkerProfileNestedInput
+  badges?: Prisma.WorkerBadgeUncheckedUpdateManyWithoutWorkerProfileNestedInput
+}
+
+export type WorkerProfileCreateWithoutBadgesInput = {
+  id?: string
+  country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
+  idNumber?: string | null
+  addressText?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
+  onboardingStatus?: $Enums.WorkerOnboardingStatus
+  submittedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
+  documents?: Prisma.WorkerDocumentCreateNestedManyWithoutWorkerProfileInput
+  bankAccounts?: Prisma.WorkerBankAccountCreateNestedManyWithoutWorkerProfileInput
+}
+
+export type WorkerProfileUncheckedCreateWithoutBadgesInput = {
+  id?: string
+  userId: string
+  country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
+  idNumber?: string | null
+  addressText?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
+  onboardingStatus?: $Enums.WorkerOnboardingStatus
+  submittedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.WorkerDocumentUncheckedCreateNestedManyWithoutWorkerProfileInput
+  bankAccounts?: Prisma.WorkerBankAccountUncheckedCreateNestedManyWithoutWorkerProfileInput
+}
+
+export type WorkerProfileCreateOrConnectWithoutBadgesInput = {
+  where: Prisma.WorkerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkerProfileCreateWithoutBadgesInput, Prisma.WorkerProfileUncheckedCreateWithoutBadgesInput>
+}
+
+export type WorkerProfileUpsertWithoutBadgesInput = {
+  update: Prisma.XOR<Prisma.WorkerProfileUpdateWithoutBadgesInput, Prisma.WorkerProfileUncheckedUpdateWithoutBadgesInput>
+  create: Prisma.XOR<Prisma.WorkerProfileCreateWithoutBadgesInput, Prisma.WorkerProfileUncheckedCreateWithoutBadgesInput>
+  where?: Prisma.WorkerProfileWhereInput
+}
+
+export type WorkerProfileUpdateToOneWithWhereWithoutBadgesInput = {
+  where?: Prisma.WorkerProfileWhereInput
+  data: Prisma.XOR<Prisma.WorkerProfileUpdateWithoutBadgesInput, Prisma.WorkerProfileUncheckedUpdateWithoutBadgesInput>
+}
+
+export type WorkerProfileUpdateWithoutBadgesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutWorkerProfileNestedInput
+  documents?: Prisma.WorkerDocumentUpdateManyWithoutWorkerProfileNestedInput
+  bankAccounts?: Prisma.WorkerBankAccountUpdateManyWithoutWorkerProfileNestedInput
+}
+
+export type WorkerProfileUncheckedUpdateWithoutBadgesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -742,12 +1017,17 @@ export type WorkerProfileUncheckedUpdateWithoutUserInput = {
 export type WorkerProfileCreateWithoutDocumentsInput = {
   id?: string
   country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
   idNumber?: string | null
   addressText?: string | null
   latitude?: number | null
   longitude?: number | null
   description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: $Enums.WorkerOnboardingStatus
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -755,24 +1035,31 @@ export type WorkerProfileCreateWithoutDocumentsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
   bankAccounts?: Prisma.WorkerBankAccountCreateNestedManyWithoutWorkerProfileInput
+  badges?: Prisma.WorkerBadgeCreateNestedManyWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutDocumentsInput = {
   id?: string
   userId: string
   country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
   idNumber?: string | null
   addressText?: string | null
   latitude?: number | null
   longitude?: number | null
   description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: $Enums.WorkerOnboardingStatus
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bankAccounts?: Prisma.WorkerBankAccountUncheckedCreateNestedManyWithoutWorkerProfileInput
+  badges?: Prisma.WorkerBadgeUncheckedCreateNestedManyWithoutWorkerProfileInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutDocumentsInput = {
@@ -794,12 +1081,17 @@ export type WorkerProfileUpdateToOneWithWhereWithoutDocumentsInput = {
 export type WorkerProfileUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -807,35 +1099,47 @@ export type WorkerProfileUpdateWithoutDocumentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutWorkerProfileNestedInput
   bankAccounts?: Prisma.WorkerBankAccountUpdateManyWithoutWorkerProfileNestedInput
+  badges?: Prisma.WorkerBadgeUpdateManyWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bankAccounts?: Prisma.WorkerBankAccountUncheckedUpdateManyWithoutWorkerProfileNestedInput
+  badges?: Prisma.WorkerBadgeUncheckedUpdateManyWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileCreateWithoutBankAccountsInput = {
   id?: string
   country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
   idNumber?: string | null
   addressText?: string | null
   latitude?: number | null
   longitude?: number | null
   description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: $Enums.WorkerOnboardingStatus
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -843,24 +1147,31 @@ export type WorkerProfileCreateWithoutBankAccountsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
   documents?: Prisma.WorkerDocumentCreateNestedManyWithoutWorkerProfileInput
+  badges?: Prisma.WorkerBadgeCreateNestedManyWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutBankAccountsInput = {
   id?: string
   userId: string
   country?: $Enums.WorkerCountry | null
+  workerType?: string | null
+  serviceCategory?: string | null
   idNumber?: string | null
   addressText?: string | null
   latitude?: number | null
   longitude?: number | null
   description?: string | null
+  experienceYears?: number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: boolean | null
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: $Enums.WorkerOnboardingStatus
   submittedAt?: Date | string | null
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   documents?: Prisma.WorkerDocumentUncheckedCreateNestedManyWithoutWorkerProfileInput
+  badges?: Prisma.WorkerBadgeUncheckedCreateNestedManyWithoutWorkerProfileInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutBankAccountsInput = {
@@ -882,12 +1193,17 @@ export type WorkerProfileUpdateToOneWithWhereWithoutBankAccountsInput = {
 export type WorkerProfileUpdateWithoutBankAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -895,24 +1211,31 @@ export type WorkerProfileUpdateWithoutBankAccountsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutWorkerProfileNestedInput
   documents?: Prisma.WorkerDocumentUpdateManyWithoutWorkerProfileNestedInput
+  badges?: Prisma.WorkerBadgeUpdateManyWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutBankAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.NullableEnumWorkerCountryFieldUpdateOperationsInput | $Enums.WorkerCountry | null
+  workerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experienceYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  specialties?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isCompany?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasCompletedRequiredDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   onboardingStatus?: Prisma.EnumWorkerOnboardingStatusFieldUpdateOperationsInput | $Enums.WorkerOnboardingStatus
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.WorkerDocumentUncheckedUpdateManyWithoutWorkerProfileNestedInput
+  badges?: Prisma.WorkerBadgeUncheckedUpdateManyWithoutWorkerProfileNestedInput
 }
 
 
@@ -923,11 +1246,13 @@ export type WorkerProfileUncheckedUpdateWithoutBankAccountsInput = {
 export type WorkerProfileCountOutputType = {
   documents: number
   bankAccounts: number
+  badges: number
 }
 
 export type WorkerProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   documents?: boolean | WorkerProfileCountOutputTypeCountDocumentsArgs
   bankAccounts?: boolean | WorkerProfileCountOutputTypeCountBankAccountsArgs
+  badges?: boolean | WorkerProfileCountOutputTypeCountBadgesArgs
 }
 
 /**
@@ -954,17 +1279,29 @@ export type WorkerProfileCountOutputTypeCountBankAccountsArgs<ExtArgs extends ru
   where?: Prisma.WorkerBankAccountWhereInput
 }
 
+/**
+ * WorkerProfileCountOutputType without action
+ */
+export type WorkerProfileCountOutputTypeCountBadgesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkerBadgeWhereInput
+}
+
 
 export type WorkerProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   country?: boolean
+  workerType?: boolean
+  serviceCategory?: boolean
   idNumber?: boolean
   addressText?: boolean
   latitude?: boolean
   longitude?: boolean
   description?: boolean
+  experienceYears?: boolean
+  specialties?: boolean
   isCompany?: boolean
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: boolean
   submittedAt?: boolean
   approvedAt?: boolean
@@ -973,6 +1310,7 @@ export type WorkerProfileSelect<ExtArgs extends runtime.Types.Extensions.Interna
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   documents?: boolean | Prisma.WorkerProfile$documentsArgs<ExtArgs>
   bankAccounts?: boolean | Prisma.WorkerProfile$bankAccountsArgs<ExtArgs>
+  badges?: boolean | Prisma.WorkerProfile$badgesArgs<ExtArgs>
   _count?: boolean | Prisma.WorkerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workerProfile"]>
 
@@ -980,12 +1318,17 @@ export type WorkerProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   userId?: boolean
   country?: boolean
+  workerType?: boolean
+  serviceCategory?: boolean
   idNumber?: boolean
   addressText?: boolean
   latitude?: boolean
   longitude?: boolean
   description?: boolean
+  experienceYears?: boolean
+  specialties?: boolean
   isCompany?: boolean
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: boolean
   submittedAt?: boolean
   approvedAt?: boolean
@@ -998,12 +1341,17 @@ export type WorkerProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   userId?: boolean
   country?: boolean
+  workerType?: boolean
+  serviceCategory?: boolean
   idNumber?: boolean
   addressText?: boolean
   latitude?: boolean
   longitude?: boolean
   description?: boolean
+  experienceYears?: boolean
+  specialties?: boolean
   isCompany?: boolean
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: boolean
   submittedAt?: boolean
   approvedAt?: boolean
@@ -1016,12 +1364,17 @@ export type WorkerProfileSelectScalar = {
   id?: boolean
   userId?: boolean
   country?: boolean
+  workerType?: boolean
+  serviceCategory?: boolean
   idNumber?: boolean
   addressText?: boolean
   latitude?: boolean
   longitude?: boolean
   description?: boolean
+  experienceYears?: boolean
+  specialties?: boolean
   isCompany?: boolean
+  hasCompletedRequiredDocuments?: boolean
   onboardingStatus?: boolean
   submittedAt?: boolean
   approvedAt?: boolean
@@ -1029,11 +1382,12 @@ export type WorkerProfileSelectScalar = {
   updatedAt?: boolean
 }
 
-export type WorkerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "country" | "idNumber" | "addressText" | "latitude" | "longitude" | "description" | "isCompany" | "onboardingStatus" | "submittedAt" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["workerProfile"]>
+export type WorkerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "country" | "workerType" | "serviceCategory" | "idNumber" | "addressText" | "latitude" | "longitude" | "description" | "experienceYears" | "specialties" | "isCompany" | "hasCompletedRequiredDocuments" | "onboardingStatus" | "submittedAt" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["workerProfile"]>
 export type WorkerProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   documents?: boolean | Prisma.WorkerProfile$documentsArgs<ExtArgs>
   bankAccounts?: boolean | Prisma.WorkerProfile$bankAccountsArgs<ExtArgs>
+  badges?: boolean | Prisma.WorkerProfile$badgesArgs<ExtArgs>
   _count?: boolean | Prisma.WorkerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WorkerProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1049,17 +1403,23 @@ export type $WorkerProfilePayload<ExtArgs extends runtime.Types.Extensions.Inter
     user: Prisma.$UserPayload<ExtArgs>
     documents: Prisma.$WorkerDocumentPayload<ExtArgs>[]
     bankAccounts: Prisma.$WorkerBankAccountPayload<ExtArgs>[]
+    badges: Prisma.$WorkerBadgePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
     country: $Enums.WorkerCountry | null
+    workerType: string | null
+    serviceCategory: string | null
     idNumber: string | null
     addressText: string | null
     latitude: number | null
     longitude: number | null
     description: string | null
+    experienceYears: number | null
+    specialties: runtime.JsonValue | null
     isCompany: boolean | null
+    hasCompletedRequiredDocuments: boolean
     onboardingStatus: $Enums.WorkerOnboardingStatus
     submittedAt: Date | null
     approvedAt: Date | null
@@ -1462,6 +1822,7 @@ export interface Prisma__WorkerProfileClient<T, Null = never, ExtArgs extends ru
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   documents<T extends Prisma.WorkerProfile$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkerDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bankAccounts<T extends Prisma.WorkerProfile$bankAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$bankAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkerBankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  badges<T extends Prisma.WorkerProfile$badgesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$badgesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkerBadgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1494,12 +1855,17 @@ export interface WorkerProfileFieldRefs {
   readonly id: Prisma.FieldRef<"WorkerProfile", 'String'>
   readonly userId: Prisma.FieldRef<"WorkerProfile", 'String'>
   readonly country: Prisma.FieldRef<"WorkerProfile", 'WorkerCountry'>
+  readonly workerType: Prisma.FieldRef<"WorkerProfile", 'String'>
+  readonly serviceCategory: Prisma.FieldRef<"WorkerProfile", 'String'>
   readonly idNumber: Prisma.FieldRef<"WorkerProfile", 'String'>
   readonly addressText: Prisma.FieldRef<"WorkerProfile", 'String'>
   readonly latitude: Prisma.FieldRef<"WorkerProfile", 'Float'>
   readonly longitude: Prisma.FieldRef<"WorkerProfile", 'Float'>
   readonly description: Prisma.FieldRef<"WorkerProfile", 'String'>
+  readonly experienceYears: Prisma.FieldRef<"WorkerProfile", 'Int'>
+  readonly specialties: Prisma.FieldRef<"WorkerProfile", 'Json'>
   readonly isCompany: Prisma.FieldRef<"WorkerProfile", 'Boolean'>
+  readonly hasCompletedRequiredDocuments: Prisma.FieldRef<"WorkerProfile", 'Boolean'>
   readonly onboardingStatus: Prisma.FieldRef<"WorkerProfile", 'WorkerOnboardingStatus'>
   readonly submittedAt: Prisma.FieldRef<"WorkerProfile", 'DateTime'>
   readonly approvedAt: Prisma.FieldRef<"WorkerProfile", 'DateTime'>
@@ -1946,6 +2312,30 @@ export type WorkerProfile$bankAccountsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.WorkerBankAccountScalarFieldEnum | Prisma.WorkerBankAccountScalarFieldEnum[]
+}
+
+/**
+ * WorkerProfile.badges
+ */
+export type WorkerProfile$badgesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkerBadge
+   */
+  select?: Prisma.WorkerBadgeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkerBadge
+   */
+  omit?: Prisma.WorkerBadgeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkerBadgeInclude<ExtArgs> | null
+  where?: Prisma.WorkerBadgeWhereInput
+  orderBy?: Prisma.WorkerBadgeOrderByWithRelationInput | Prisma.WorkerBadgeOrderByWithRelationInput[]
+  cursor?: Prisma.WorkerBadgeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkerBadgeScalarFieldEnum | Prisma.WorkerBadgeScalarFieldEnum[]
 }
 
 /**

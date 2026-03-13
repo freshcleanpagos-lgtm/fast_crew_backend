@@ -99,6 +99,7 @@ export class VerifyWorkerSignupOtpUseCase {
         referralCode: user.referralCode,
         isAccountVerified: true,
         workerOnboardingStatus: user.role === 'WORKER' ? 'APPROVED' : user.workerOnboardingStatus,
+        hasCompletedRequiredDocuments: user.hasCompletedRequiredDocuments,
       },
     };
   }

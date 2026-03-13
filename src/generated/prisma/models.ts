@@ -9,8 +9,16 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/CreditPackage'
+export type * from './models/CreditPackagePrice'
+export type * from './models/UserCreditWallet'
+export type * from './models/CreditTransaction'
+export type * from './models/CreditPurchase'
+export type * from './models/CreditUsageRule'
 export type * from './models/UserAddress'
 export type * from './models/WorkerProfile'
+export type * from './models/BadgeCatalog'
+export type * from './models/WorkerBadge'
 export type * from './models/WorkerDocument'
 export type * from './models/WorkerBankAccount'
 export type * from './models/PasswordResetToken'

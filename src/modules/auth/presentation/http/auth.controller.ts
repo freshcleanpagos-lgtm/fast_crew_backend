@@ -4,22 +4,19 @@ import { CreateWorkerDocumentUploadUrlUseCase } from '../../application/use-case
 import { CreateMyAddressUseCase } from '../../application/use-cases/create-my-address.use-case';
 import { DeleteMyAccountUseCase } from '../../application/use-cases/delete-my-account.use-case';
 import { GetMyProfileUseCase } from '../../application/use-cases/get-my-profile.use-case';
-import { GetWorkerOnboardingProgressUseCase } from '../../application/use-cases/get-worker-onboarding-progress.use-case';
 import { ListMyAddressesUseCase } from '../../application/use-cases/list-my-addresses.use-case';
 import { ListMyReferralsUseCase } from '../../application/use-cases/list-my-referrals.use-case';
 import { LoginUseCase } from '../../application/use-cases/login.use-case';
 import { RequestPasswordResetUseCase } from '../../application/use-cases/request-password-reset.use-case';
 import { RegisterUseCase } from '../../application/use-cases/register.use-case';
+import { RegisterWorkerUseCase } from '../../application/use-cases/register-worker.use-case';
 import { ResendSignupOtpUseCase } from '../../application/use-cases/resend-signup-otp.use-case';
 import { ResetPasswordUseCase } from '../../application/use-cases/reset-password.use-case';
-import { SaveWorkerBankInfoUseCase } from '../../application/use-cases/save-worker-bank-info.use-case';
-import { SaveWorkerCountryUseCase } from '../../application/use-cases/save-worker-country.use-case';
-import { SaveWorkerLaborInfoUseCase } from '../../application/use-cases/save-worker-labor-info.use-case';
-import { SubmitWorkerOnboardingUseCase } from '../../application/use-cases/submit-worker-onboarding.use-case';
 import { UpdateMyProfileUseCase } from '../../application/use-cases/update-my-profile.use-case';
 import { VerifyWorkerSignupOtpUseCase } from '../../application/use-cases/verify-worker-signup-otp.use-case';
 import type {
   AuthenticatedSession,
+  WorkerRegistrationPendingVerification,
   WorkerOnboardingPending,
   WorkerOtpVerificationPending,
 } from '../../domain/auth-user.type';
@@ -31,12 +28,10 @@ import { ListMyAddressesQueryDto } from './dto/list-my-addresses.query.dto';
 import { ListMyReferralsQueryDto } from './dto/list-my-referrals.query.dto';
 import { LoginRequestDto } from './dto/login.request.dto';
 import { RegisterRequestDto } from './dto/register.request.dto';
+import { RegisterWorkerRequestDto } from './dto/register-worker.request.dto';
 import { ResendSignupOtpRequestDto } from './dto/resend-signup-otp.request.dto';
 import { RequestPasswordResetRequestDto } from './dto/request-password-reset.request.dto';
 import { ResetPasswordRequestDto } from './dto/reset-password.request.dto';
-import { SaveWorkerBankInfoRequestDto } from './dto/save-worker-bank-info.request.dto';
-import { SaveWorkerCountryRequestDto } from './dto/save-worker-country.request.dto';
-import { SaveWorkerLaborInfoRequestDto } from './dto/save-worker-labor-info.request.dto';
 import { UpdateMyProfileRequestDto } from './dto/update-my-profile.request.dto';
 import { VerifyWorkerSignupOtpRequestDto } from './dto/verify-worker-signup-otp.request.dto';
 import type { AuthenticatedRequestUser } from './guards/jwt-auth.guard';
@@ -47,6 +42,7 @@ export class AuthController {
   constructor(
     private readonly loginUseCase: LoginUseCase,
     private readonly registerUseCase: RegisterUseCase,
+    private readonly registerWorkerUseCase: RegisterWorkerUseCase,
     private readonly verifyWorkerSignupOtpUseCase: VerifyWorkerSignupOtpUseCase,
     private readonly resendSignupOtpUseCase: ResendSignupOtpUseCase,
     private readonly requestPasswordResetUseCase: RequestPasswordResetUseCase,
@@ -57,13 +53,8 @@ export class AuthController {
     private readonly createMyAddressUseCase: CreateMyAddressUseCase,
     private readonly deleteMyAccountUseCase: DeleteMyAccountUseCase,
     private readonly listMyReferralsUseCase: ListMyReferralsUseCase,
-    private readonly getWorkerOnboardingProgressUseCase: GetWorkerOnboardingProgressUseCase,
-    private readonly saveWorkerCountryUseCase: SaveWorkerCountryUseCase,
-    private readonly saveWorkerLaborInfoUseCase: SaveWorkerLaborInfoUseCase,
-    private readonly saveWorkerBankInfoUseCase: SaveWorkerBankInfoUseCase,
     private readonly createWorkerDocumentUploadUrlUseCase: CreateWorkerDocumentUploadUrlUseCase,
     private readonly confirmWorkerDocumentUploadUseCase: ConfirmWorkerDocumentUploadUseCase,
-    private readonly submitWorkerOnboardingUseCase: SubmitWorkerOnboardingUseCase,
   ) {}
 
   @Post('register')
@@ -82,6 +73,53 @@ export class AuthController {
       lastName: body.lastName,
       phone: body.phone,
       profileImageMimeType: body.profileImageMimeType,
+    });
+  }
+
+  @Post('register/worker')
+  @HttpCode(HttpStatus.CREATED)
+  async registerWorker(
+    @Body() body: RegisterWorkerRequestDto,
+  ): Promise<WorkerRegistrationPendingVerification> {
+    return this.registerWorkerUseCase.execute({
+      email: body.email,
+      username: body.username,
+      password: body.password,
+      confirmPassword: body.confirmPassword,
+      phone: body.phone,
+      firstName: body.firstName,
+      lastName: body.lastName,
+      country: body.country,
+      referralCode: body.referralCode,
+      workerProfile: {
+        workerType: body.workerProfile.workerType,
+        serviceCategory: body.workerProfile.serviceCategory,
+        description: body.workerProfile.description,
+        address: body.workerProfile.address,
+        latitude: body.workerProfile.latitude,
+        longitude: body.workerProfile.longitude,
+      },
+      laborInfo: {
+        idNumber: body.laborInfo.idNumber,
+        experienceYears: body.laborInfo.experienceYears,
+        specialties: body.laborInfo.specialties,
+      },
+      bankInfo: {
+        bankName: body.bankInfo.bankName,
+        accountType: body.bankInfo.accountType,
+        accountHolder: body.bankInfo.accountHolder,
+        accountNumber: body.bankInfo.accountNumber,
+        routingNumber: body.bankInfo.routingNumber,
+      },
+      documents: body.documents
+        ? {
+            profileImageKey: body.documents.profileImageKey,
+            idFrontKey: body.documents.idFrontKey,
+            idBackKey: body.documents.idBackKey,
+            polizaKey: body.documents.polizaKey,
+            arlKey: body.documents.arlKey,
+          }
+        : undefined,
     });
   }
 
@@ -219,60 +257,6 @@ export class AuthController {
     });
   }
 
-  @Get('worker/onboarding/me')
-  @UseGuards(JwtAuthGuard)
-  @HttpCode(HttpStatus.OK)
-  async getWorkerOnboarding(@CurrentAuthUser() authUser: AuthenticatedRequestUser) {
-    return this.getWorkerOnboardingProgressUseCase.execute(authUser.sub);
-  }
-
-  @Post('worker/onboarding/country')
-  @UseGuards(JwtAuthGuard)
-  @HttpCode(HttpStatus.OK)
-  async saveWorkerCountry(
-    @CurrentAuthUser() authUser: AuthenticatedRequestUser,
-    @Body() body: SaveWorkerCountryRequestDto,
-  ) {
-    return this.saveWorkerCountryUseCase.execute({
-      userId: authUser.sub,
-      country: body.country,
-    });
-  }
-
-  @Post('worker/onboarding/labor-info')
-  @UseGuards(JwtAuthGuard)
-  @HttpCode(HttpStatus.OK)
-  async saveWorkerLaborInfo(
-    @CurrentAuthUser() authUser: AuthenticatedRequestUser,
-    @Body() body: SaveWorkerLaborInfoRequestDto,
-  ) {
-    return this.saveWorkerLaborInfoUseCase.execute({
-      userId: authUser.sub,
-      idNumber: body.idNumber,
-      addressText: body.addressText,
-      latitude: body.latitude,
-      longitude: body.longitude,
-      description: body.description,
-      isCompany: body.isCompany,
-    });
-  }
-
-  @Post('worker/onboarding/bank-info')
-  @UseGuards(JwtAuthGuard)
-  @HttpCode(HttpStatus.OK)
-  async saveWorkerBankInfo(
-    @CurrentAuthUser() authUser: AuthenticatedRequestUser,
-    @Body() body: SaveWorkerBankInfoRequestDto,
-  ) {
-    return this.saveWorkerBankInfoUseCase.execute({
-      userId: authUser.sub,
-      accountHolderName: body.accountHolderName,
-      accountHolderDocumentNumber: body.accountHolderDocumentNumber,
-      accountNumber: body.accountNumber,
-      routingNumber: body.routingNumber,
-    });
-  }
-
   @Post('worker/onboarding/documents/presign-upload')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
@@ -303,10 +287,4 @@ export class AuthController {
     });
   }
 
-  @Post('worker/onboarding/submit')
-  @UseGuards(JwtAuthGuard)
-  @HttpCode(HttpStatus.OK)
-  async submitWorkerOnboarding(@CurrentAuthUser() authUser: AuthenticatedRequestUser) {
-    return this.submitWorkerOnboardingUseCase.execute(authUser.sub);
-  }
 }

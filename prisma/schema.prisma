@@ -25,6 +25,7 @@ enum OtpPurpose {
 }
 
 enum WorkerCountry {
+  BO
   CO
   US
 }
@@ -48,6 +49,59 @@ enum WorkerDocumentStatus {
   UPLOADED
   VERIFIED
   REJECTED
+}
+
+enum CreditTransactionType {
+  PURCHASE
+  CONSUME
+  REFUND
+  ADJUSTMENT
+  BONUS
+  EXPIRE
+}
+
+enum CreditTransactionDirection {
+  CREDIT
+  DEBIT
+}
+
+enum CreditTransactionStatus {
+  PENDING
+  CONFIRMED
+  CANCELED
+}
+
+enum CreditPurchaseStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum WorkerBadgeCategory {
+  ROLE
+  ONBOARDING
+  VERIFICATION
+  PERFORMANCE
+  RATING
+  RESPONSIVENESS
+  EXPERIENCE
+  REPUTATION
+  CUSTOM
+}
+
+enum WorkerBadgeRoleScope {
+  ANY
+  TRANSPORTISTA
+  PROFESIONAL
+  TECNICO
+  EMPIRICO
+}
+
+enum WorkerBadgeStatus {
+  PENDING
+  EARNED
+  REVOKED
 }
 
 model User {
@@ -74,10 +128,128 @@ model User {
   passwordResetTokens PasswordResetToken[]
   workerProfile WorkerProfile?
   addresses UserAddress[]
+  creditWallet UserCreditWallet?
+  creditTransactions CreditTransaction[]
+  creditPurchases CreditPurchase[]
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
   @@index([referredByUserId])
+}
+
+model CreditPackage {
+  id            String   @id @default(uuid())
+  code          String   @unique
+  name          String
+  description   String?
+  creditsAmount Int
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  prices    CreditPackagePrice[]
+  purchases CreditPurchase[]
+
+  @@index([isActive, sortOrder])
+}
+
+model CreditPackagePrice {
+  id           String   @id @default(uuid())
+  packageId    String
+  countryCode  String
+  currencyCode String
+  amountMinor  Int
+  isActive     Boolean  @default(true)
+  effectiveFrom DateTime @default(now())
+  effectiveTo   DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  creditPackage CreditPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  purchases     CreditPurchase[]
+
+  @@unique([packageId, countryCode, currencyCode, effectiveFrom])
+  @@index([countryCode, currencyCode, isActive])
+  @@index([packageId, isActive])
+}
+
+model UserCreditWallet {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  balance           Int      @default(0)
+  lifetimePurchased Int      @default(0)
+  lifetimeConsumed  Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions CreditTransaction[]
+
+  @@index([balance])
+}
+
+model CreditTransaction {
+  id             String                     @id @default(uuid())
+  userId         String
+  walletId       String
+  type           CreditTransactionType
+  direction      CreditTransactionDirection
+  creditsAmount  Int
+  balanceBefore  Int
+  balanceAfter   Int
+  status         CreditTransactionStatus    @default(CONFIRMED)
+  description    String?
+  referenceType  String?
+  referenceId    String?
+  metadata       Json?
+  createdAt      DateTime                   @default(now())
+
+  user   User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wallet UserCreditWallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([walletId, createdAt])
+  @@index([referenceType, referenceId])
+  @@index([type, status])
+}
+
+model CreditPurchase {
+  id             String               @id @default(uuid())
+  userId         String
+  packageId      String
+  packagePriceId String
+  countryCode    String
+  currencyCode   String
+  amountMinor    Int
+  creditsAmount  Int
+  paymentProvider String?
+  paymentReference String?            @unique
+  status         CreditPurchaseStatus @default(PENDING)
+  paidAt         DateTime?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  creditPackage CreditPackage     @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  packagePrice CreditPackagePrice @relation(fields: [packagePriceId], references: [id], onDelete: Restrict)
+
+  @@index([userId, status, createdAt])
+  @@index([packageId, createdAt])
+  @@index([countryCode, currencyCode, status])
+}
+
+model CreditUsageRule {
+  id              String   @id @default(uuid())
+  serviceKey      String   @unique
+  displayName     String
+  description     String?
+  creditsRequired Int
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([isActive])
 }
 
 model UserAddress {
@@ -103,12 +275,17 @@ model WorkerProfile {
   id              String                 @id @default(uuid())
   userId          String                 @unique
   country         WorkerCountry?
+  workerType      String?
+  serviceCategory String?
   idNumber        String?
   addressText     String?
   latitude        Float?
   longitude       Float?
   description     String?
+  experienceYears Int?
+  specialties     Json?
   isCompany       Boolean?
+  hasCompletedRequiredDocuments Boolean  @default(false)
   onboardingStatus WorkerOnboardingStatus @default(PENDING_COUNTRY)
   submittedAt     DateTime?
   approvedAt      DateTime?
@@ -118,6 +295,48 @@ model WorkerProfile {
   user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   documents    WorkerDocument[]
   bankAccounts WorkerBankAccount[]
+  badges       WorkerBadge[]
+}
+
+model BadgeCatalog {
+  id           String               @id @default(uuid())
+  code         String               @unique
+  label        String
+  description  String?
+  category     WorkerBadgeCategory
+  roleScope    WorkerBadgeRoleScope @default(ANY)
+  icon         String?
+  color        String?
+  isActive     Boolean              @default(true)
+  sortOrder    Int                  @default(0)
+  requirements Json?
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  workerBadges WorkerBadge[]
+
+  @@index([category, roleScope, isActive])
+  @@index([isActive, sortOrder])
+}
+
+model WorkerBadge {
+  id              String            @id @default(uuid())
+  workerProfileId String
+  badgeId         String
+  status          WorkerBadgeStatus @default(EARNED)
+  earnedAt        DateTime?
+  revokedAt       DateTime?
+  source          String?
+  metadata        Json?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  workerProfile WorkerProfile @relation(fields: [workerProfileId], references: [id], onDelete: Cascade)
+  badge        BadgeCatalog   @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([workerProfileId, badgeId])
+  @@index([workerProfileId, status, earnedAt])
+  @@index([badgeId, status])
 }
 
 model WorkerDocument {
@@ -142,6 +361,8 @@ model WorkerDocument {
 model WorkerBankAccount {
   id                              String   @id @default(uuid())
   workerProfileId                 String
+  bankName                        String?
+  accountType                     String?
   accountHolderName               String
   accountHolderDocumentEncrypted  String
   accountNumberEncrypted          String

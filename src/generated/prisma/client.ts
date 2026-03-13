@@ -45,6 +45,36 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model CreditPackage
+ * 
+ */
+export type CreditPackage = Prisma.CreditPackageModel
+/**
+ * Model CreditPackagePrice
+ * 
+ */
+export type CreditPackagePrice = Prisma.CreditPackagePriceModel
+/**
+ * Model UserCreditWallet
+ * 
+ */
+export type UserCreditWallet = Prisma.UserCreditWalletModel
+/**
+ * Model CreditTransaction
+ * 
+ */
+export type CreditTransaction = Prisma.CreditTransactionModel
+/**
+ * Model CreditPurchase
+ * 
+ */
+export type CreditPurchase = Prisma.CreditPurchaseModel
+/**
+ * Model CreditUsageRule
+ * 
+ */
+export type CreditUsageRule = Prisma.CreditUsageRuleModel
+/**
  * Model UserAddress
  * 
  */
@@ -54,6 +84,16 @@ export type UserAddress = Prisma.UserAddressModel
  * 
  */
 export type WorkerProfile = Prisma.WorkerProfileModel
+/**
+ * Model BadgeCatalog
+ * 
+ */
+export type BadgeCatalog = Prisma.BadgeCatalogModel
+/**
+ * Model WorkerBadge
+ * 
+ */
+export type WorkerBadge = Prisma.WorkerBadgeModel
 /**
  * Model WorkerDocument
  * 

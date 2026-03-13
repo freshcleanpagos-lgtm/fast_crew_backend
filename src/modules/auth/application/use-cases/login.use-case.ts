@@ -55,6 +55,7 @@ export class LoginUseCase {
         referralCode: user.referralCode,
         isAccountVerified: user.isAccountVerified,
         workerOnboardingStatus: user.workerOnboardingStatus,
+        hasCompletedRequiredDocuments: user.hasCompletedRequiredDocuments,
       },
     };
   }

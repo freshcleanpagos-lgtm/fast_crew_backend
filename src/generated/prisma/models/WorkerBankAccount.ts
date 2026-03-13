@@ -27,6 +27,8 @@ export type AggregateWorkerBankAccount = {
 export type WorkerBankAccountMinAggregateOutputType = {
   id: string | null
   workerProfileId: string | null
+  bankName: string | null
+  accountType: string | null
   accountHolderName: string | null
   accountHolderDocumentEncrypted: string | null
   accountNumberEncrypted: string | null
@@ -41,6 +43,8 @@ export type WorkerBankAccountMinAggregateOutputType = {
 export type WorkerBankAccountMaxAggregateOutputType = {
   id: string | null
   workerProfileId: string | null
+  bankName: string | null
+  accountType: string | null
   accountHolderName: string | null
   accountHolderDocumentEncrypted: string | null
   accountNumberEncrypted: string | null
@@ -55,6 +59,8 @@ export type WorkerBankAccountMaxAggregateOutputType = {
 export type WorkerBankAccountCountAggregateOutputType = {
   id: number
   workerProfileId: number
+  bankName: number
+  accountType: number
   accountHolderName: number
   accountHolderDocumentEncrypted: number
   accountNumberEncrypted: number
@@ -71,6 +77,8 @@ export type WorkerBankAccountCountAggregateOutputType = {
 export type WorkerBankAccountMinAggregateInputType = {
   id?: true
   workerProfileId?: true
+  bankName?: true
+  accountType?: true
   accountHolderName?: true
   accountHolderDocumentEncrypted?: true
   accountNumberEncrypted?: true
@@ -85,6 +93,8 @@ export type WorkerBankAccountMinAggregateInputType = {
 export type WorkerBankAccountMaxAggregateInputType = {
   id?: true
   workerProfileId?: true
+  bankName?: true
+  accountType?: true
   accountHolderName?: true
   accountHolderDocumentEncrypted?: true
   accountNumberEncrypted?: true
@@ -99,6 +109,8 @@ export type WorkerBankAccountMaxAggregateInputType = {
 export type WorkerBankAccountCountAggregateInputType = {
   id?: true
   workerProfileId?: true
+  bankName?: true
+  accountType?: true
   accountHolderName?: true
   accountHolderDocumentEncrypted?: true
   accountNumberEncrypted?: true
@@ -186,6 +198,8 @@ export type WorkerBankAccountGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type WorkerBankAccountGroupByOutputType = {
   id: string
   workerProfileId: string
+  bankName: string | null
+  accountType: string | null
   accountHolderName: string
   accountHolderDocumentEncrypted: string
   accountNumberEncrypted: string
@@ -221,6 +235,8 @@ export type WorkerBankAccountWhereInput = {
   NOT?: Prisma.WorkerBankAccountWhereInput | Prisma.WorkerBankAccountWhereInput[]
   id?: Prisma.StringFilter<"WorkerBankAccount"> | string
   workerProfileId?: Prisma.StringFilter<"WorkerBankAccount"> | string
+  bankName?: Prisma.StringNullableFilter<"WorkerBankAccount"> | string | null
+  accountType?: Prisma.StringNullableFilter<"WorkerBankAccount"> | string | null
   accountHolderName?: Prisma.StringFilter<"WorkerBankAccount"> | string
   accountHolderDocumentEncrypted?: Prisma.StringFilter<"WorkerBankAccount"> | string
   accountNumberEncrypted?: Prisma.StringFilter<"WorkerBankAccount"> | string
@@ -236,6 +252,8 @@ export type WorkerBankAccountWhereInput = {
 export type WorkerBankAccountOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   workerProfileId?: Prisma.SortOrder
+  bankName?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountType?: Prisma.SortOrderInput | Prisma.SortOrder
   accountHolderName?: Prisma.SortOrder
   accountHolderDocumentEncrypted?: Prisma.SortOrder
   accountNumberEncrypted?: Prisma.SortOrder
@@ -254,6 +272,8 @@ export type WorkerBankAccountWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.WorkerBankAccountWhereInput[]
   NOT?: Prisma.WorkerBankAccountWhereInput | Prisma.WorkerBankAccountWhereInput[]
   workerProfileId?: Prisma.StringFilter<"WorkerBankAccount"> | string
+  bankName?: Prisma.StringNullableFilter<"WorkerBankAccount"> | string | null
+  accountType?: Prisma.StringNullableFilter<"WorkerBankAccount"> | string | null
   accountHolderName?: Prisma.StringFilter<"WorkerBankAccount"> | string
   accountHolderDocumentEncrypted?: Prisma.StringFilter<"WorkerBankAccount"> | string
   accountNumberEncrypted?: Prisma.StringFilter<"WorkerBankAccount"> | string
@@ -269,6 +289,8 @@ export type WorkerBankAccountWhereUniqueInput = Prisma.AtLeast<{
 export type WorkerBankAccountOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   workerProfileId?: Prisma.SortOrder
+  bankName?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountType?: Prisma.SortOrderInput | Prisma.SortOrder
   accountHolderName?: Prisma.SortOrder
   accountHolderDocumentEncrypted?: Prisma.SortOrder
   accountNumberEncrypted?: Prisma.SortOrder
@@ -289,6 +311,8 @@ export type WorkerBankAccountScalarWhereWithAggregatesInput = {
   NOT?: Prisma.WorkerBankAccountScalarWhereWithAggregatesInput | Prisma.WorkerBankAccountScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"WorkerBankAccount"> | string
   workerProfileId?: Prisma.StringWithAggregatesFilter<"WorkerBankAccount"> | string
+  bankName?: Prisma.StringNullableWithAggregatesFilter<"WorkerBankAccount"> | string | null
+  accountType?: Prisma.StringNullableWithAggregatesFilter<"WorkerBankAccount"> | string | null
   accountHolderName?: Prisma.StringWithAggregatesFilter<"WorkerBankAccount"> | string
   accountHolderDocumentEncrypted?: Prisma.StringWithAggregatesFilter<"WorkerBankAccount"> | string
   accountNumberEncrypted?: Prisma.StringWithAggregatesFilter<"WorkerBankAccount"> | string
@@ -302,6 +326,8 @@ export type WorkerBankAccountScalarWhereWithAggregatesInput = {
 
 export type WorkerBankAccountCreateInput = {
   id?: string
+  bankName?: string | null
+  accountType?: string | null
   accountHolderName: string
   accountHolderDocumentEncrypted: string
   accountNumberEncrypted: string
@@ -317,6 +343,8 @@ export type WorkerBankAccountCreateInput = {
 export type WorkerBankAccountUncheckedCreateInput = {
   id?: string
   workerProfileId: string
+  bankName?: string | null
+  accountType?: string | null
   accountHolderName: string
   accountHolderDocumentEncrypted: string
   accountNumberEncrypted: string
@@ -330,6 +358,8 @@ export type WorkerBankAccountUncheckedCreateInput = {
 
 export type WorkerBankAccountUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountHolderName?: Prisma.StringFieldUpdateOperationsInput | string
   accountHolderDocumentEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumberEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -345,6 +375,8 @@ export type WorkerBankAccountUpdateInput = {
 export type WorkerBankAccountUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workerProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountHolderName?: Prisma.StringFieldUpdateOperationsInput | string
   accountHolderDocumentEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumberEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -359,6 +391,8 @@ export type WorkerBankAccountUncheckedUpdateInput = {
 export type WorkerBankAccountCreateManyInput = {
   id?: string
   workerProfileId: string
+  bankName?: string | null
+  accountType?: string | null
   accountHolderName: string
   accountHolderDocumentEncrypted: string
   accountNumberEncrypted: string
@@ -372,6 +406,8 @@ export type WorkerBankAccountCreateManyInput = {
 
 export type WorkerBankAccountUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountHolderName?: Prisma.StringFieldUpdateOperationsInput | string
   accountHolderDocumentEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumberEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -386,6 +422,8 @@ export type WorkerBankAccountUpdateManyMutationInput = {
 export type WorkerBankAccountUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workerProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountHolderName?: Prisma.StringFieldUpdateOperationsInput | string
   accountHolderDocumentEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumberEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -410,6 +448,8 @@ export type WorkerBankAccountOrderByRelationAggregateInput = {
 export type WorkerBankAccountCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workerProfileId?: Prisma.SortOrder
+  bankName?: Prisma.SortOrder
+  accountType?: Prisma.SortOrder
   accountHolderName?: Prisma.SortOrder
   accountHolderDocumentEncrypted?: Prisma.SortOrder
   accountNumberEncrypted?: Prisma.SortOrder
@@ -424,6 +464,8 @@ export type WorkerBankAccountCountOrderByAggregateInput = {
 export type WorkerBankAccountMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workerProfileId?: Prisma.SortOrder
+  bankName?: Prisma.SortOrder
+  accountType?: Prisma.SortOrder
   accountHolderName?: Prisma.SortOrder
   accountHolderDocumentEncrypted?: Prisma.SortOrder
   accountNumberEncrypted?: Prisma.SortOrder
@@ -438,6 +480,8 @@ export type WorkerBankAccountMaxOrderByAggregateInput = {
 export type WorkerBankAccountMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workerProfileId?: Prisma.SortOrder
+  bankName?: Prisma.SortOrder
+  accountType?: Prisma.SortOrder
   accountHolderName?: Prisma.SortOrder
   accountHolderDocumentEncrypted?: Prisma.SortOrder
   accountNumberEncrypted?: Prisma.SortOrder
@@ -493,6 +537,8 @@ export type WorkerBankAccountUncheckedUpdateManyWithoutWorkerProfileNestedInput 
 
 export type WorkerBankAccountCreateWithoutWorkerProfileInput = {
   id?: string
+  bankName?: string | null
+  accountType?: string | null
   accountHolderName: string
   accountHolderDocumentEncrypted: string
   accountNumberEncrypted: string
@@ -506,6 +552,8 @@ export type WorkerBankAccountCreateWithoutWorkerProfileInput = {
 
 export type WorkerBankAccountUncheckedCreateWithoutWorkerProfileInput = {
   id?: string
+  bankName?: string | null
+  accountType?: string | null
   accountHolderName: string
   accountHolderDocumentEncrypted: string
   accountNumberEncrypted: string
@@ -549,6 +597,8 @@ export type WorkerBankAccountScalarWhereInput = {
   NOT?: Prisma.WorkerBankAccountScalarWhereInput | Prisma.WorkerBankAccountScalarWhereInput[]
   id?: Prisma.StringFilter<"WorkerBankAccount"> | string
   workerProfileId?: Prisma.StringFilter<"WorkerBankAccount"> | string
+  bankName?: Prisma.StringNullableFilter<"WorkerBankAccount"> | string | null
+  accountType?: Prisma.StringNullableFilter<"WorkerBankAccount"> | string | null
   accountHolderName?: Prisma.StringFilter<"WorkerBankAccount"> | string
   accountHolderDocumentEncrypted?: Prisma.StringFilter<"WorkerBankAccount"> | string
   accountNumberEncrypted?: Prisma.StringFilter<"WorkerBankAccount"> | string
@@ -562,6 +612,8 @@ export type WorkerBankAccountScalarWhereInput = {
 
 export type WorkerBankAccountCreateManyWorkerProfileInput = {
   id?: string
+  bankName?: string | null
+  accountType?: string | null
   accountHolderName: string
   accountHolderDocumentEncrypted: string
   accountNumberEncrypted: string
@@ -575,6 +627,8 @@ export type WorkerBankAccountCreateManyWorkerProfileInput = {
 
 export type WorkerBankAccountUpdateWithoutWorkerProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountHolderName?: Prisma.StringFieldUpdateOperationsInput | string
   accountHolderDocumentEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumberEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -588,6 +642,8 @@ export type WorkerBankAccountUpdateWithoutWorkerProfileInput = {
 
 export type WorkerBankAccountUncheckedUpdateWithoutWorkerProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountHolderName?: Prisma.StringFieldUpdateOperationsInput | string
   accountHolderDocumentEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumberEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -601,6 +657,8 @@ export type WorkerBankAccountUncheckedUpdateWithoutWorkerProfileInput = {
 
 export type WorkerBankAccountUncheckedUpdateManyWithoutWorkerProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountHolderName?: Prisma.StringFieldUpdateOperationsInput | string
   accountHolderDocumentEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumberEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -617,6 +675,8 @@ export type WorkerBankAccountUncheckedUpdateManyWithoutWorkerProfileInput = {
 export type WorkerBankAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   workerProfileId?: boolean
+  bankName?: boolean
+  accountType?: boolean
   accountHolderName?: boolean
   accountHolderDocumentEncrypted?: boolean
   accountNumberEncrypted?: boolean
@@ -632,6 +692,8 @@ export type WorkerBankAccountSelect<ExtArgs extends runtime.Types.Extensions.Int
 export type WorkerBankAccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   workerProfileId?: boolean
+  bankName?: boolean
+  accountType?: boolean
   accountHolderName?: boolean
   accountHolderDocumentEncrypted?: boolean
   accountNumberEncrypted?: boolean
@@ -647,6 +709,8 @@ export type WorkerBankAccountSelectCreateManyAndReturn<ExtArgs extends runtime.T
 export type WorkerBankAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   workerProfileId?: boolean
+  bankName?: boolean
+  accountType?: boolean
   accountHolderName?: boolean
   accountHolderDocumentEncrypted?: boolean
   accountNumberEncrypted?: boolean
@@ -662,6 +726,8 @@ export type WorkerBankAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.T
 export type WorkerBankAccountSelectScalar = {
   id?: boolean
   workerProfileId?: boolean
+  bankName?: boolean
+  accountType?: boolean
   accountHolderName?: boolean
   accountHolderDocumentEncrypted?: boolean
   accountNumberEncrypted?: boolean
@@ -673,7 +739,7 @@ export type WorkerBankAccountSelectScalar = {
   updatedAt?: boolean
 }
 
-export type WorkerBankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workerProfileId" | "accountHolderName" | "accountHolderDocumentEncrypted" | "accountNumberEncrypted" | "routingNumberEncrypted" | "accountNumberLast4" | "routingNumberLast4" | "isPrimary" | "createdAt" | "updatedAt", ExtArgs["result"]["workerBankAccount"]>
+export type WorkerBankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workerProfileId" | "bankName" | "accountType" | "accountHolderName" | "accountHolderDocumentEncrypted" | "accountNumberEncrypted" | "routingNumberEncrypted" | "accountNumberLast4" | "routingNumberLast4" | "isPrimary" | "createdAt" | "updatedAt", ExtArgs["result"]["workerBankAccount"]>
 export type WorkerBankAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workerProfile?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
 }
@@ -692,6 +758,8 @@ export type $WorkerBankAccountPayload<ExtArgs extends runtime.Types.Extensions.I
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     workerProfileId: string
+    bankName: string | null
+    accountType: string | null
     accountHolderName: string
     accountHolderDocumentEncrypted: string
     accountNumberEncrypted: string
@@ -1127,6 +1195,8 @@ export interface Prisma__WorkerBankAccountClient<T, Null = never, ExtArgs extend
 export interface WorkerBankAccountFieldRefs {
   readonly id: Prisma.FieldRef<"WorkerBankAccount", 'String'>
   readonly workerProfileId: Prisma.FieldRef<"WorkerBankAccount", 'String'>
+  readonly bankName: Prisma.FieldRef<"WorkerBankAccount", 'String'>
+  readonly accountType: Prisma.FieldRef<"WorkerBankAccount", 'String'>
   readonly accountHolderName: Prisma.FieldRef<"WorkerBankAccount", 'String'>
   readonly accountHolderDocumentEncrypted: Prisma.FieldRef<"WorkerBankAccount", 'String'>
   readonly accountNumberEncrypted: Prisma.FieldRef<"WorkerBankAccount", 'String'>

@@ -14,6 +14,7 @@ import {
   AUTH_USER_AUTH_WRITER,
   AUTH_WORKER_DOCUMENT_STORAGE,
   AUTH_WORKER_ONBOARDING_REPOSITORY,
+  AUTH_WORKER_REGISTRATION_REPOSITORY,
   AUTH_WORKER_SIGNUP_OTP_STORE,
 } from './auth.tokens';
 import { CreateMyAddressUseCase } from './application/use-cases/create-my-address.use-case';
@@ -21,18 +22,14 @@ import { ConfirmWorkerDocumentUploadUseCase } from './application/use-cases/conf
 import { CreateWorkerDocumentUploadUrlUseCase } from './application/use-cases/create-worker-document-upload-url.use-case';
 import { DeleteMyAccountUseCase } from './application/use-cases/delete-my-account.use-case';
 import { GetMyProfileUseCase } from './application/use-cases/get-my-profile.use-case';
-import { GetWorkerOnboardingProgressUseCase } from './application/use-cases/get-worker-onboarding-progress.use-case';
 import { ListMyAddressesUseCase } from './application/use-cases/list-my-addresses.use-case';
 import { ListMyReferralsUseCase } from './application/use-cases/list-my-referrals.use-case';
 import { LoginUseCase } from './application/use-cases/login.use-case';
 import { RequestPasswordResetUseCase } from './application/use-cases/request-password-reset.use-case';
 import { RegisterUseCase } from './application/use-cases/register.use-case';
+import { RegisterWorkerUseCase } from './application/use-cases/register-worker.use-case';
 import { ResendSignupOtpUseCase } from './application/use-cases/resend-signup-otp.use-case';
 import { ResetPasswordUseCase } from './application/use-cases/reset-password.use-case';
-import { SaveWorkerBankInfoUseCase } from './application/use-cases/save-worker-bank-info.use-case';
-import { SaveWorkerCountryUseCase } from './application/use-cases/save-worker-country.use-case';
-import { SaveWorkerLaborInfoUseCase } from './application/use-cases/save-worker-labor-info.use-case';
-import { SubmitWorkerOnboardingUseCase } from './application/use-cases/submit-worker-onboarding.use-case';
 import { UpdateMyProfileUseCase } from './application/use-cases/update-my-profile.use-case';
 import { Aes256GcmFieldCipherAdapter } from './infrastructure/adapters/aes256gcm-field-cipher.adapter';
 import { NodemailerEmailSenderAdapter } from './infrastructure/adapters/nodemailer-email-sender.adapter';
@@ -46,6 +43,7 @@ import { PrismaUserAddressRepositoryAdapter } from './infrastructure/adapters/pr
 import { PrismaUserAuthReaderAdapter } from './infrastructure/adapters/prisma-user-auth-reader.adapter';
 import { PrismaUserAuthWriterAdapter } from './infrastructure/adapters/prisma-user-auth-writer.adapter';
 import { PrismaWorkerOnboardingRepositoryAdapter } from './infrastructure/adapters/prisma-worker-onboarding-repository.adapter';
+import { PrismaWorkerRegistrationRepositoryAdapter } from './infrastructure/adapters/prisma-worker-registration-repository.adapter';
 import { PrismaWorkerSignupOtpStoreAdapter } from './infrastructure/adapters/prisma-worker-signup-otp-store.adapter';
 import { S3WorkerDocumentStorageAdapter } from './infrastructure/adapters/s3-worker-document-storage.adapter';
 import { Sha256SecretHasherAdapter } from './infrastructure/adapters/sha256-secret-hasher.adapter';
@@ -71,6 +69,7 @@ import { JwtAuthGuard } from './presentation/http/guards/jwt-auth.guard';
   providers: [
     LoginUseCase,
     RegisterUseCase,
+    RegisterWorkerUseCase,
     ResendSignupOtpUseCase,
     VerifyWorkerSignupOtpUseCase,
     RequestPasswordResetUseCase,
@@ -79,13 +78,8 @@ import { JwtAuthGuard } from './presentation/http/guards/jwt-auth.guard';
     ListMyAddressesUseCase,
     CreateMyAddressUseCase,
     DeleteMyAccountUseCase,
-    GetWorkerOnboardingProgressUseCase,
-    SaveWorkerCountryUseCase,
-    SaveWorkerLaborInfoUseCase,
-    SaveWorkerBankInfoUseCase,
     CreateWorkerDocumentUploadUrlUseCase,
     ConfirmWorkerDocumentUploadUseCase,
-    SubmitWorkerOnboardingUseCase,
     GetMyProfileUseCase,
     UpdateMyProfileUseCase,
     JwtAuthGuard,
@@ -126,6 +120,10 @@ import { JwtAuthGuard } from './presentation/http/guards/jwt-auth.guard';
       useClass: PrismaWorkerOnboardingRepositoryAdapter,
     },
     {
+      provide: AUTH_WORKER_REGISTRATION_REPOSITORY,
+      useClass: PrismaWorkerRegistrationRepositoryAdapter,
+    },
+    {
       provide: AUTH_WORKER_DOCUMENT_STORAGE,
       useClass: S3WorkerDocumentStorageAdapter,
     },
@@ -146,5 +144,6 @@ import { JwtAuthGuard } from './presentation/http/guards/jwt-auth.guard';
       useClass: JwtTokenIssuerAdapter,
     },
   ],
+  exports: [JwtModule, JwtAuthGuard],
 })
 export class AuthModule {}

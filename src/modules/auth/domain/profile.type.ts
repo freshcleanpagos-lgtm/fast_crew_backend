@@ -17,6 +17,8 @@ export interface UserProfileDocument {
 }
 
 export interface UserProfileBankSummary {
+  bankName: string | null;
+  accountType: string | null;
   accountHolderName: string;
   accountNumberLast4: string;
   routingNumberLast4: string;
@@ -26,12 +28,17 @@ export interface UserProfileBankSummary {
 
 export interface WorkerProfileDetails {
   country: WorkerCountry | null;
+  workerType: string | null;
+  serviceCategory: string | null;
   idNumber: string | null;
   addressText: string | null;
   latitude: number | null;
   longitude: number | null;
   description: string | null;
+  experienceYears: number | null;
+  specialties: string[];
   isCompany: boolean | null;
+  hasCompletedRequiredDocuments: boolean;
   onboardingStatus: WorkerOnboardingStatus;
   submittedAt: Date | null;
   approvedAt: Date | null;

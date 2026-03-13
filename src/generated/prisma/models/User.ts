@@ -286,6 +286,9 @@ export type UserWhereInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
   workerProfile?: Prisma.XOR<Prisma.WorkerProfileNullableScalarRelationFilter, Prisma.WorkerProfileWhereInput> | null
   addresses?: Prisma.UserAddressListRelationFilter
+  creditWallet?: Prisma.XOR<Prisma.UserCreditWalletNullableScalarRelationFilter, Prisma.UserCreditWalletWhereInput> | null
+  creditTransactions?: Prisma.CreditTransactionListRelationFilter
+  creditPurchases?: Prisma.CreditPurchaseListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -314,6 +317,9 @@ export type UserOrderByWithRelationInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
   workerProfile?: Prisma.WorkerProfileOrderByWithRelationInput
   addresses?: Prisma.UserAddressOrderByRelationAggregateInput
+  creditWallet?: Prisma.UserCreditWalletOrderByWithRelationInput
+  creditTransactions?: Prisma.CreditTransactionOrderByRelationAggregateInput
+  creditPurchases?: Prisma.CreditPurchaseOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -345,6 +351,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
   workerProfile?: Prisma.XOR<Prisma.WorkerProfileNullableScalarRelationFilter, Prisma.WorkerProfileWhereInput> | null
   addresses?: Prisma.UserAddressListRelationFilter
+  creditWallet?: Prisma.XOR<Prisma.UserCreditWalletNullableScalarRelationFilter, Prisma.UserCreditWalletWhereInput> | null
+  creditTransactions?: Prisma.CreditTransactionListRelationFilter
+  creditPurchases?: Prisma.CreditPurchaseListRelationFilter
 }, "id" | "email" | "username" | "referralCode">
 
 export type UserOrderByWithAggregationInput = {
@@ -418,6 +427,9 @@ export type UserCreateInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -445,6 +457,9 @@ export type UserUncheckedCreateInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -472,6 +487,9 @@ export type UserUpdateInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -499,6 +517,9 @@ export type UserUncheckedUpdateInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -722,6 +743,48 @@ export type UserUncheckedUpdateManyWithoutReferredByUserNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
+export type UserCreateNestedOneWithoutCreditWalletInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreditWalletInput, Prisma.UserUncheckedCreateWithoutCreditWalletInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreditWalletInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreditWalletNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreditWalletInput, Prisma.UserUncheckedCreateWithoutCreditWalletInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreditWalletInput
+  upsert?: Prisma.UserUpsertWithoutCreditWalletInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreditWalletInput, Prisma.UserUpdateWithoutCreditWalletInput>, Prisma.UserUncheckedUpdateWithoutCreditWalletInput>
+}
+
+export type UserCreateNestedOneWithoutCreditTransactionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreditTransactionsInput, Prisma.UserUncheckedCreateWithoutCreditTransactionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreditTransactionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreditTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreditTransactionsInput, Prisma.UserUncheckedCreateWithoutCreditTransactionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreditTransactionsInput
+  upsert?: Prisma.UserUpsertWithoutCreditTransactionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreditTransactionsInput, Prisma.UserUpdateWithoutCreditTransactionsInput>, Prisma.UserUncheckedUpdateWithoutCreditTransactionsInput>
+}
+
+export type UserCreateNestedOneWithoutCreditPurchasesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreditPurchasesInput, Prisma.UserUncheckedCreateWithoutCreditPurchasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreditPurchasesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreditPurchasesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreditPurchasesInput, Prisma.UserUncheckedCreateWithoutCreditPurchasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreditPurchasesInput
+  upsert?: Prisma.UserUpsertWithoutCreditPurchasesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreditPurchasesInput, Prisma.UserUpdateWithoutCreditPurchasesInput>, Prisma.UserUncheckedUpdateWithoutCreditPurchasesInput>
+}
+
 export type UserCreateNestedOneWithoutAddressesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAddressesInput, Prisma.UserUncheckedCreateWithoutAddressesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAddressesInput
@@ -830,6 +893,9 @@ export type UserCreateWithoutReferralsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferralsInput = {
@@ -856,6 +922,9 @@ export type UserUncheckedCreateWithoutReferralsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferralsInput = {
@@ -887,6 +956,9 @@ export type UserCreateWithoutReferredByUserInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferredByUserInput = {
@@ -913,6 +985,9 @@ export type UserUncheckedCreateWithoutReferredByUserInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferredByUserInput = {
@@ -960,6 +1035,9 @@ export type UserUpdateWithoutReferralsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferralsInput = {
@@ -986,6 +1064,9 @@ export type UserUncheckedUpdateWithoutReferralsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutReferredByUserInput = {
@@ -1027,6 +1108,402 @@ export type UserScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }
 
+export type UserCreateWithoutCreditWalletInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.UserCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCreditWalletInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  referredByUserId?: string | null
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCreditWalletInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreditWalletInput, Prisma.UserUncheckedCreateWithoutCreditWalletInput>
+}
+
+export type UserUpsertWithoutCreditWalletInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreditWalletInput, Prisma.UserUncheckedUpdateWithoutCreditWalletInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreditWalletInput, Prisma.UserUncheckedCreateWithoutCreditWalletInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreditWalletInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreditWalletInput, Prisma.UserUncheckedUpdateWithoutCreditWalletInput>
+}
+
+export type UserUpdateWithoutCreditWalletInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.UserUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreditWalletInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  referredByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCreditTransactionsInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.UserCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCreditTransactionsInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  referredByUserId?: string | null
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCreditTransactionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreditTransactionsInput, Prisma.UserUncheckedCreateWithoutCreditTransactionsInput>
+}
+
+export type UserUpsertWithoutCreditTransactionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreditTransactionsInput, Prisma.UserUncheckedUpdateWithoutCreditTransactionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreditTransactionsInput, Prisma.UserUncheckedCreateWithoutCreditTransactionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreditTransactionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreditTransactionsInput, Prisma.UserUncheckedUpdateWithoutCreditTransactionsInput>
+}
+
+export type UserUpdateWithoutCreditTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.UserUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreditTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  referredByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCreditPurchasesInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referredByUser?: Prisma.UserCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.UserCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCreditPurchasesInput = {
+  id?: string
+  email: string
+  username: string
+  referralCode: string
+  referredByUserId?: string | null
+  passwordHash: string
+  role?: $Enums.UserRole
+  isAccountVerified?: boolean
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  profileImageKey?: string | null
+  profileImageBucket?: string | null
+  profileImageMimeType?: string | null
+  profileImageUploadedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referrals?: Prisma.UserUncheckedCreateNestedManyWithoutReferredByUserInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutOwnerUserInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedCreateNestedManyWithoutReferredUserInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCreditPurchasesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreditPurchasesInput, Prisma.UserUncheckedCreateWithoutCreditPurchasesInput>
+}
+
+export type UserUpsertWithoutCreditPurchasesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreditPurchasesInput, Prisma.UserUncheckedUpdateWithoutCreditPurchasesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreditPurchasesInput, Prisma.UserUncheckedCreateWithoutCreditPurchasesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreditPurchasesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreditPurchasesInput, Prisma.UserUncheckedUpdateWithoutCreditPurchasesInput>
+}
+
+export type UserUpdateWithoutCreditPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referredByUser?: Prisma.UserUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.UserUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreditPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  referralCode?: Prisma.StringFieldUpdateOperationsInput | string
+  referredByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageBucket?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referrals?: Prisma.UserUncheckedUpdateManyWithoutReferredByUserNestedInput
+  referralUsagesOwned?: Prisma.ReferralUsageUncheckedUpdateManyWithoutOwnerUserNestedInput
+  referralUsagesReceived?: Prisma.ReferralUsageUncheckedUpdateManyWithoutReferredUserNestedInput
+  workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutAddressesInput = {
   id?: string
   email: string
@@ -1051,6 +1528,9 @@ export type UserCreateWithoutAddressesInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAddressesInput = {
@@ -1077,6 +1557,9 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAddressesInput = {
@@ -1119,6 +1602,9 @@ export type UserUpdateWithoutAddressesInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAddressesInput = {
@@ -1145,6 +1631,9 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWorkerProfileInput = {
@@ -1171,6 +1660,9 @@ export type UserCreateWithoutWorkerProfileInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWorkerProfileInput = {
@@ -1197,6 +1689,9 @@ export type UserUncheckedCreateWithoutWorkerProfileInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWorkerProfileInput = {
@@ -1239,6 +1734,9 @@ export type UserUpdateWithoutWorkerProfileInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWorkerProfileInput = {
@@ -1265,6 +1763,9 @@ export type UserUncheckedUpdateWithoutWorkerProfileInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -1291,6 +1792,9 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1317,6 +1821,9 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1359,6 +1866,9 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1385,6 +1895,9 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   workerSignupOtps?: Prisma.WorkerSignupOtpUncheckedUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWorkerSignupOtpsInput = {
@@ -1411,6 +1924,9 @@ export type UserCreateWithoutWorkerSignupOtpsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWorkerSignupOtpsInput = {
@@ -1437,6 +1953,9 @@ export type UserUncheckedCreateWithoutWorkerSignupOtpsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWorkerSignupOtpsInput = {
@@ -1479,6 +1998,9 @@ export type UserUpdateWithoutWorkerSignupOtpsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWorkerSignupOtpsInput = {
@@ -1505,6 +2027,9 @@ export type UserUncheckedUpdateWithoutWorkerSignupOtpsInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReferralUsagesOwnedInput = {
@@ -1531,6 +2056,9 @@ export type UserCreateWithoutReferralUsagesOwnedInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferralUsagesOwnedInput = {
@@ -1557,6 +2085,9 @@ export type UserUncheckedCreateWithoutReferralUsagesOwnedInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferralUsagesOwnedInput = {
@@ -1588,6 +2119,9 @@ export type UserCreateWithoutReferralUsagesReceivedInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReferralUsagesReceivedInput = {
@@ -1614,6 +2148,9 @@ export type UserUncheckedCreateWithoutReferralUsagesReceivedInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   workerProfile?: Prisma.WorkerProfileUncheckedCreateNestedOneWithoutUserInput
   addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedCreateNestedOneWithoutUserInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReferralUsagesReceivedInput = {
@@ -1656,6 +2193,9 @@ export type UserUpdateWithoutReferralUsagesOwnedInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferralUsagesOwnedInput = {
@@ -1682,6 +2222,9 @@ export type UserUncheckedUpdateWithoutReferralUsagesOwnedInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReferralUsagesReceivedInput = {
@@ -1719,6 +2262,9 @@ export type UserUpdateWithoutReferralUsagesReceivedInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferralUsagesReceivedInput = {
@@ -1745,6 +2291,9 @@ export type UserUncheckedUpdateWithoutReferralUsagesReceivedInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyReferredByUserInput = {
@@ -1790,6 +2339,9 @@ export type UserUpdateWithoutReferredByUserInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferredByUserInput = {
@@ -1816,6 +2368,9 @@ export type UserUncheckedUpdateWithoutReferredByUserInput = {
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   workerProfile?: Prisma.WorkerProfileUncheckedUpdateOneWithoutUserNestedInput
   addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  creditWallet?: Prisma.UserCreditWalletUncheckedUpdateOneWithoutUserNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+  creditPurchases?: Prisma.CreditPurchaseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutReferredByUserInput = {
@@ -1849,6 +2404,8 @@ export type UserCountOutputType = {
   workerSignupOtps: number
   passwordResetTokens: number
   addresses: number
+  creditTransactions: number
+  creditPurchases: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1858,6 +2415,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   workerSignupOtps?: boolean | UserCountOutputTypeCountWorkerSignupOtpsArgs
   passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
   addresses?: boolean | UserCountOutputTypeCountAddressesArgs
+  creditTransactions?: boolean | UserCountOutputTypeCountCreditTransactionsArgs
+  creditPurchases?: boolean | UserCountOutputTypeCountCreditPurchasesArgs
 }
 
 /**
@@ -1912,6 +2471,20 @@ export type UserCountOutputTypeCountAddressesArgs<ExtArgs extends runtime.Types.
   where?: Prisma.UserAddressWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreditTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditTransactionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreditPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditPurchaseWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1939,6 +2512,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
   workerProfile?: boolean | Prisma.User$workerProfileArgs<ExtArgs>
   addresses?: boolean | Prisma.User$addressesArgs<ExtArgs>
+  creditWallet?: boolean | Prisma.User$creditWalletArgs<ExtArgs>
+  creditTransactions?: boolean | Prisma.User$creditTransactionsArgs<ExtArgs>
+  creditPurchases?: boolean | Prisma.User$creditPurchasesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2014,6 +2590,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
   workerProfile?: boolean | Prisma.User$workerProfileArgs<ExtArgs>
   addresses?: boolean | Prisma.User$addressesArgs<ExtArgs>
+  creditWallet?: boolean | Prisma.User$creditWalletArgs<ExtArgs>
+  creditTransactions?: boolean | Prisma.User$creditTransactionsArgs<ExtArgs>
+  creditPurchases?: boolean | Prisma.User$creditPurchasesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2034,6 +2613,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
     workerProfile: Prisma.$WorkerProfilePayload<ExtArgs> | null
     addresses: Prisma.$UserAddressPayload<ExtArgs>[]
+    creditWallet: Prisma.$UserCreditWalletPayload<ExtArgs> | null
+    creditTransactions: Prisma.$CreditTransactionPayload<ExtArgs>[]
+    creditPurchases: Prisma.$CreditPurchasePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2455,6 +3037,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   passwordResetTokens<T extends Prisma.User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workerProfile<T extends Prisma.User$workerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workerProfileArgs<ExtArgs>>): Prisma.Prisma__WorkerProfileClient<runtime.Types.Result.GetResult<Prisma.$WorkerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   addresses<T extends Prisma.User$addressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$addressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserAddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditWallet<T extends Prisma.User$creditWalletArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$creditWalletArgs<ExtArgs>>): Prisma.Prisma__UserCreditWalletClient<runtime.Types.Result.GetResult<Prisma.$UserCreditWalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  creditTransactions<T extends Prisma.User$creditTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$creditTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditPurchases<T extends Prisma.User$creditPurchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$creditPurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditPurchasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3076,6 +3661,73 @@ export type User$addressesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.UserAddressScalarFieldEnum | Prisma.UserAddressScalarFieldEnum[]
+}
+
+/**
+ * User.creditWallet
+ */
+export type User$creditWalletArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCreditWallet
+   */
+  select?: Prisma.UserCreditWalletSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCreditWallet
+   */
+  omit?: Prisma.UserCreditWalletOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCreditWalletInclude<ExtArgs> | null
+  where?: Prisma.UserCreditWalletWhereInput
+}
+
+/**
+ * User.creditTransactions
+ */
+export type User$creditTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditTransaction
+   */
+  select?: Prisma.CreditTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditTransaction
+   */
+  omit?: Prisma.CreditTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditTransactionInclude<ExtArgs> | null
+  where?: Prisma.CreditTransactionWhereInput
+  orderBy?: Prisma.CreditTransactionOrderByWithRelationInput | Prisma.CreditTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.CreditTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditTransactionScalarFieldEnum | Prisma.CreditTransactionScalarFieldEnum[]
+}
+
+/**
+ * User.creditPurchases
+ */
+export type User$creditPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditPurchase
+   */
+  select?: Prisma.CreditPurchaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditPurchase
+   */
+  omit?: Prisma.CreditPurchaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditPurchaseInclude<ExtArgs> | null
+  where?: Prisma.CreditPurchaseWhereInput
+  orderBy?: Prisma.CreditPurchaseOrderByWithRelationInput | Prisma.CreditPurchaseOrderByWithRelationInput[]
+  cursor?: Prisma.CreditPurchaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditPurchaseScalarFieldEnum | Prisma.CreditPurchaseScalarFieldEnum[]
 }
 
 /**

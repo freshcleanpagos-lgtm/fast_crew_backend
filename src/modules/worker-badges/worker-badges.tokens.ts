@@ -1,0 +1,1 @@
+export const WORKER_BADGES_READER = Symbol('WORKER_BADGES_READER');

@@ -34,6 +34,7 @@ export type OtpPurpose = (typeof OtpPurpose)[keyof typeof OtpPurpose]
 
 
 export const WorkerCountry = {
+  BO: 'BO',
   CO: 'CO',
   US: 'US'
 } as const
@@ -69,3 +70,77 @@ export const WorkerDocumentStatus = {
 } as const
 
 export type WorkerDocumentStatus = (typeof WorkerDocumentStatus)[keyof typeof WorkerDocumentStatus]
+
+
+export const CreditTransactionType = {
+  PURCHASE: 'PURCHASE',
+  CONSUME: 'CONSUME',
+  REFUND: 'REFUND',
+  ADJUSTMENT: 'ADJUSTMENT',
+  BONUS: 'BONUS',
+  EXPIRE: 'EXPIRE'
+} as const
+
+export type CreditTransactionType = (typeof CreditTransactionType)[keyof typeof CreditTransactionType]
+
+
+export const CreditTransactionDirection = {
+  CREDIT: 'CREDIT',
+  DEBIT: 'DEBIT'
+} as const
+
+export type CreditTransactionDirection = (typeof CreditTransactionDirection)[keyof typeof CreditTransactionDirection]
+
+
+export const CreditTransactionStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELED: 'CANCELED'
+} as const
+
+export type CreditTransactionStatus = (typeof CreditTransactionStatus)[keyof typeof CreditTransactionStatus]
+
+
+export const CreditPurchaseStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  FAILED: 'FAILED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type CreditPurchaseStatus = (typeof CreditPurchaseStatus)[keyof typeof CreditPurchaseStatus]
+
+
+export const WorkerBadgeCategory = {
+  ROLE: 'ROLE',
+  ONBOARDING: 'ONBOARDING',
+  VERIFICATION: 'VERIFICATION',
+  PERFORMANCE: 'PERFORMANCE',
+  RATING: 'RATING',
+  RESPONSIVENESS: 'RESPONSIVENESS',
+  EXPERIENCE: 'EXPERIENCE',
+  REPUTATION: 'REPUTATION',
+  CUSTOM: 'CUSTOM'
+} as const
+
+export type WorkerBadgeCategory = (typeof WorkerBadgeCategory)[keyof typeof WorkerBadgeCategory]
+
+
+export const WorkerBadgeRoleScope = {
+  ANY: 'ANY',
+  TRANSPORTISTA: 'TRANSPORTISTA',
+  PROFESIONAL: 'PROFESIONAL',
+  TECNICO: 'TECNICO',
+  EMPIRICO: 'EMPIRICO'
+} as const
+
+export type WorkerBadgeRoleScope = (typeof WorkerBadgeRoleScope)[keyof typeof WorkerBadgeRoleScope]
+
+
+export const WorkerBadgeStatus = {
+  PENDING: 'PENDING',
+  EARNED: 'EARNED',
+  REVOKED: 'REVOKED'
+} as const
+
+export type WorkerBadgeStatus = (typeof WorkerBadgeStatus)[keyof typeof WorkerBadgeStatus]

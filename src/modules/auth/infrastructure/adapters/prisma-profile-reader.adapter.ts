@@ -28,6 +28,8 @@ export class PrismaProfileReaderAdapter implements ProfileReaderPort {
               orderBy: { updatedAt: 'desc' },
               take: 1,
               select: {
+                bankName: true,
+                accountType: true,
                 accountHolderName: true,
                 accountNumberLast4: true,
                 routingNumberLast4: true,
@@ -66,12 +68,19 @@ export class PrismaProfileReaderAdapter implements ProfileReaderPort {
       workerProfile: user.workerProfile
         ? {
             country: user.workerProfile.country,
+            workerType: user.workerProfile.workerType,
+            serviceCategory: user.workerProfile.serviceCategory,
             idNumber: user.workerProfile.idNumber,
             addressText: user.workerProfile.addressText,
             latitude: user.workerProfile.latitude,
             longitude: user.workerProfile.longitude,
             description: user.workerProfile.description,
+            experienceYears: user.workerProfile.experienceYears,
+            specialties: Array.isArray(user.workerProfile.specialties)
+              ? user.workerProfile.specialties.filter((item): item is string => typeof item === 'string')
+              : [],
             isCompany: user.workerProfile.isCompany,
+            hasCompletedRequiredDocuments: user.workerProfile.hasCompletedRequiredDocuments,
             onboardingStatus: user.workerProfile.onboardingStatus,
             submittedAt: user.workerProfile.submittedAt,
             approvedAt: user.workerProfile.approvedAt,
@@ -84,6 +93,8 @@ export class PrismaProfileReaderAdapter implements ProfileReaderPort {
             })),
             bankAccount: user.workerProfile.bankAccounts[0]
               ? {
+                  bankName: user.workerProfile.bankAccounts[0].bankName,
+                  accountType: user.workerProfile.bankAccounts[0].accountType,
                   accountHolderName: user.workerProfile.bankAccounts[0].accountHolderName,
                   accountNumberLast4: user.workerProfile.bankAccounts[0].accountNumberLast4,
                   routingNumberLast4: user.workerProfile.bankAccounts[0].routingNumberLast4,
